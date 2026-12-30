@@ -4,18 +4,19 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../auth/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../auth/user.service';
+import { AdminAccessService } from '../../auth/admin-access.service';
 
 @Component({
   selector: 'app-iniciar-sesion',
   templateUrl: './essesion.component.html',
-  styleUrls: ['./essesion.component.css'],
+  styleUrls: ['../auth-form.scss'],
 })
 export class EssesionComponent {
-  isVertical: boolean = false;
   private authService = inject(AuthService);
   private _formBuilder = inject(FormBuilder);
   private router = inject(Router);
   private userService = inject(UserService);
+  private adminAccess = inject(AdminAccessService);
   successMessage: string | null = null;
   errorMessage: string | null = null;
   isLoading: boolean = false;
@@ -25,10 +26,6 @@ export class EssesionComponent {
     email: new FormControl<string | null>(null, [Validators.required, Validators.email]),
     password: new FormControl<string | null>(null, [Validators.required, Validators.minLength(8)]),
   });
-
-  toggleVertical() {
-    this.isVertical = !this.isVertical;
-  }
 
   submit() {
     const email = this.form.get('email')?.value as string | null;  
@@ -43,20 +40,12 @@ export class EssesionComponent {
           this.successMessage = 'Iniciando Sesión...';
           this.userService.setUserEmail(email); // Guarda el email del usuario
 
-          // Verifica si el usuario es admin
-          if (email === 'www.gamercracks@gmail.com') {
-            setTimeout(() => {
-              this.isLoading = false;
-              this.successMessage = null;
-              this.router.navigate(['/admin.es']); // Redirige al panel admin
-            }, 2000);
-          } else {
-            setTimeout(() => {
-              this.isLoading = false;
-              this.successMessage = null;
-              this.router.navigate(['/home.es']); // Redirige a la página principal
-            }, 2000);
-          }
+          // Los administradores van directo al panel.
+          this.adminAccess.esAdmin().then(admin => {
+            this.isLoading = false;
+            this.successMessage = null;
+            this.router.navigate([admin ? '/admin.es' : '/home.es']);
+          });
         })
         .catch(error => {
           console.error('Error al iniciar sesión:', error);

@@ -1,9 +1,6 @@
 {
-    "/api": {
-      "target": "https://pagead2.googlesyndication.com",
-      "secure": true,
-      "changeOrigin": true,
-      "logLevel": "debug"
-    }
+  "/api": {
+    "target": "http://127.0.0.1:3333",
+    "secure": false
   }
-  
+}

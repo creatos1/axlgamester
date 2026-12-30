@@ -1,535 +1,60 @@
+:host { display: block; color: var(--bone); background: var(--night); font-family: var(--font-body); }
+main { overflow: hidden; }
 
-.youtube-videos-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+.hero { position: relative; display: grid; place-items: center; isolation: isolate; min-height: clamp(38rem, 92vh, 58rem); background: #090909; }
+.hero video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(0,0,0,.15), rgba(0,0,0,.82) 80%), linear-gradient(0deg, var(--night), transparent 30%); }
+.hero-content { position: relative; z-index: 1; width: min(92%, 56rem); padding: 3rem 0; text-align: center; }
+.hero-logo { width: min(34rem, 82%); margin-bottom: .5rem; filter: drop-shadow(0 6px 20px #000); }
+.hero h1 { font-size: clamp(3rem, 9vw, 7rem); }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+
+.band { padding: clamp(4rem, 8vw, 6.5rem) max(1rem, calc((100% - 76rem) / 2)); }
+.band .gow-title { font-size: clamp(2.4rem, 5.5vw, 4.2rem); }
+.sagas { background: linear-gradient(rgba(8,6,5,.82), rgba(8,6,5,.95)), url('../../assets/img/w2.webp') center / cover; }
+.saga-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; }
+.saga { display: grid; align-content: end; justify-items: center; gap: .8rem; min-height: 30rem; padding: 1.5rem; overflow: hidden; isolation: isolate; color: var(--gold); text-decoration: none; }
+.saga-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.saga::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(5,3,2,.95), transparent 55%); }
+.saga:hover .saga-art { transform: scale(1.07); }
+.saga-logo { width: min(19rem, 85%); }
+.saga span { font: 700 .85rem var(--font-label); letter-spacing: .35em; text-transform: uppercase; }
+
+.mods { background: radial-gradient(ellipse at top, #2a0a09, var(--night) 65%); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 2rem; }
+.mod { display: flex; flex-direction: column; }
+.mod img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 2px solid var(--gold-soft); }
+.mod-body { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1.3rem 1rem 1.5rem; text-align: center; }
+.mod h3 { margin: 0; font: 400 1.7rem var(--font-title); color: var(--bone); }
+.mod p { margin: 0 0 .8rem; color: var(--gold); font: 700 .75rem var(--font-label); letter-spacing: .25em; text-transform: uppercase; }
+
+.arsenal { background: linear-gradient(rgba(8,6,5,.86), rgba(8,6,5,.9)), url('../../assets/img/w3.webp') center / cover; }
+.arsenal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(46%, 17rem), 1fr)); gap: 6px; }
+.arsenal figure { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--gold-soft); }
+.arsenal img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: sepia(.35) brightness(.75); transition: filter .3s ease, transform .4s ease; }
+.arsenal figure:hover img { filter: none; transform: scale(1.08); }
+.arsenal figcaption { position: absolute; inset: auto 0 0; padding: 1.6rem .6rem .5rem; background: linear-gradient(transparent, #000); font: 700 .75rem var(--font-label); letter-spacing: .14em; text-align: center; text-transform: uppercase; }
+
+.edition { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: center; gap: 3rem; padding: clamp(4rem, 8vw, 7rem) max(1.2rem, calc((100% - 76rem) / 2)); background: linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.55)), url('../../assets/img/4.webp') center / cover; }
+.edition-text, .edition-video { position: relative; z-index: 1; }
+.edition-text { text-align: center; }
+.edition-text .gow-title { font-size: clamp(2.4rem, 5vw, 4rem); }
+.edition-text p:not(.gow-kicker) { margin: 1rem 0 1.8rem; font-size: 1.3rem; }
+.edition-video { aspect-ratio: 16 / 9; }
+.edition-video iframe { width: 100%; height: 100%; border: 0; }
+
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: center; background: #000; }
+.about img { width: 100%; height: 100%; max-height: 38rem; object-fit: cover; }
+.about div:not(.omega-divider) { padding: clamp(3rem, 6vw, 5rem) 1.5rem; text-align: center; }
+.about .gow-title { font-size: clamp(2.4rem, 4.5vw, 3.6rem); }
+.about p:not(.gow-kicker) { max-width: 32rem; margin: 0 auto 2rem; font-size: 1.3rem; line-height: 1.6; }
+
+@media (max-width: 767px) {
+  .sagas { background-image: linear-gradient(rgba(8,6,5,.82), rgba(8,6,5,.95)), url('../../assets/lite/w2-m.webp'); }
+  .arsenal { background-image: linear-gradient(rgba(8,6,5,.86), rgba(8,6,5,.9)), url('../../assets/lite/w3-m.webp'); }
+  .edition { background-image: linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.55)), url('../../assets/lite/4-m.webp'); }
 }
 
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
-  margin-bottom: 40px;
-}
-
-.video-card {
-  background: #1a1a1a;
-  border-radius: 10px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 2px solid transparent;
-}
-
-.video-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
-  border-color: #ff0000;
-}
-
-.video-thumbnail {
-  position: relative;
-  overflow: hidden;
-}
-
-.video-thumbnail img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.video-card:hover .video-thumbnail img {
-  transform: scale(1.05);
-}
-
-.play-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 0, 0, 0.9);
-  color: white;
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.video-card:hover .play-overlay {
-  opacity: 1;
-}
-
-.video-info {
-  padding: 15px;
-}
-
-.video-title {
-  font-family: 'Bebas Neue', sans-serif;
-  color: #ff0000;
-  font-size: 18px;
-  margin: 0 0 8px 0;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.video-date {
-  color: #ccc;
-  font-size: 14px;
-  margin: 0;
-}
-
-.loading-youtube {
-  text-align: center;
-  color: #ff0000;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 24px;
-  padding: 40px 0;
-}
-
-@media (max-width: 768px) {
-  .video-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-  
-  .video-thumbnail img {
-    height: 180px;
-  }
-  
-  .video-title {
-    font-size: 16px;
-  }
-}
-
-
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
-
-@font-face {
-  font-family: 'god';
-  src: url('../../assets/font/GODOFWAR.TTF') format('truetype');
-}
-
-$color-primary: #ff1e00;
-$color-secondary: #1a1a1d;
-$color-accent: #f0a500;
-$color-background: #121212;
-$color-text: #f5f5f5;
-
-html, body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Bebas Neue', sans-serif;
-  background-color: #000;
-  color: #fff;
-  transition: background-color 0.3s ease;
-}
-
-.navbar-logo {
-  max-width: 120px;
-  transition: max-width 0.3s ease;
-  animation: fadeIn .5s ease-in;
-
-  @media (max-width: 768px) {
-    max-width: 80px; // Reduce size on smaller screens
-  }
-}
-
-#video-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  position: relative;
-}
-
-#video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.section {
-  background-color: #000;
-  padding: 60px 0; // Increased padding for a more spacious look
-  text-align: center;
-  transition: background-color 0.5s ease;
-
-  h2 {
-    margin-bottom: 30px; // Increased bottom margin
-    animation: fadeIn 0.5s ease-in-out;
-    color: #ff0000; // Added color for headers
-  }
-}
-
-.g {
-  font-family: 'Bebas Neue', sans-serif;
-  position: absolute;
-  text-align: center;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 50px; // Increased font size for better visibility
-  color: white;
-  z-index: 2;
-  padding-bottom: 100px;
-
-  @media (max-width: 768px) {
-    font-size: 35px;
-  }
-}
-
-button.audio-button {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 999;
-  cursor: pointer;
-  background: none;
-  border: none;
-  transition: transform 0.3s ease;
-
-  img {
-    width: 75px;
-    transition: transform 0.3s ease;
-
-    &:hover {
-      filter: brightness(150%);
-      transform: scale(1.1);
-    }
-
-    @media (max-width: 768px) {
-      width: 50px;
-    }
-  }
-}
-
-#particles-js {
-  height: 100%;
-  position: absolute;
-  z-index: 1;
-  background-color: transparent;
-}
-
-.card {
-  font-family: 'Bebas Neue', sans-serif;
-  margin-bottom: 30px;
-  font-size: 25px;
-  background-color: black;
-  color: rgb(252, 0, 0);
-  border: 2px solid white;
-  border-radius: 10px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  padding: 25px; // Increased padding for a more substantial feel
-  animation: fadeIn 0.5s ease-in-out;
-  text-align: center; // Centrar texto
-  display: flex; // Usar flexbox para centrar contenido
-  flex-direction: column; // Alinear elementos verticalmente
-  align-items: center; // Centrar elementos horizontalmente
-  // --- NUEVO: Para tamaños consistentes ---
-  height: 100%; // Ocupar toda la altura del contenedor
-  box-sizing: border-box; // Incluir padding y border en el width/height
-
-  &:hover {
-    box-shadow: 0 4px 20px rgb(255, 255, 255); // Enhanced shadow
-    transform: scale(1.05);
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 5px;
-    transition: transform 0.3s ease;
-    // --- NUEVO: Tamaño fijo para imágenes ---
-    width: 100%; // Ocupar ancho completo de la tarjeta
-    height: 200px; // Altura fija (ajusta según necesites)
-    object-fit: cover; // Recortar la imagen para llenar el contenedor
-  }
-}
-
-.card-title {
-  font-family: 'Bebas Neue', sans-serif;
-  color: #ffffff; // Color for card titles
-  font-size: 30px;
-  // --- NUEVO: Altura fija para títulos (opcional, para mejor alineación si los textos varían mucho) ---
-  // height: 2em;
-  // overflow: hidden;
-  // text-overflow: ellipsis;
-}
-
-.card-body {
-  // --- NUEVO: Hacer que el cuerpo de la tarjeta ocupe el espacio restante ---
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  width: 100%; // Asegurar ancho completo
-}
-
-.card-text {
-  // --- NUEVO: Hacer que el texto crezca y empuje el botón hacia abajo ---
-  flex-grow: 1;
-  margin-bottom: 1.5cm; // Separación de 1.5cm entre texto y botón
-  // --- NUEVO: Limitar altura y agregar scroll si es necesario (opcional) ---
-  // max-height: 100px; // Ajusta según necesites
-  // overflow-y: auto;
-}
-
-.sec {
-  background-image: url('../../assets/img/w3.webp');
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
-.eb, .ebnn {
-  background-color: transparent;
-  color: $color-text;
-  border: 2px solid white;
-  padding: 10px 20px;
-  font-size: 1.3rem;
-  border-radius: 10px;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  animation: fadeIn 0.5s ease-in-out;
-  transform: scale(1.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  // --- NUEVO: Asegurar tamaño consistente del botón ---
-  min-width: 120px; // Ancho mínimo (ajusta según necesites)
-  box-sizing: border-box; // Incluir padding y border en el width
-
-  &:hover {
-    transform: scale(1.3); // Aumentado para un efecto más notorio en el hover
-    background-color: rgb(255, 255, 255);
-    color: rgb(0, 0, 0);
-  }
-}
-
-.fb {
-  background-image: url('../../assets/img/4.webp');
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
-  height: 100vh;
-  position: relative;
-}
-
-.cc {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  z-index: 2;
-
-  h2 {
-    color: white;
-    font-size: 35px;
-    font-family: 'Bebas Neue', sans-serif;
-    animation: fadeIn 0.5s ease-in-out;
-  }
-
-  button {
-    background-color: red;
-
-    &:hover {
-      background-color: rgb(255, 255, 255);
-      color: black;
-    }
-  }
-}
-
-.side-by-side-section {
-  display: flex;
-  background-color: #000;
-}
-
-.image-container {
-  flex: 1;
-}
-
-.image-container img {
-  width: 100%;
-  height: 100vh;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-
-  &:hover {
-    transform: scale(1.05);
-  }
-}
-
-.text-container {
-  color: #ffffff;
-  font-family: 'god', sans-serif;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  font-size: 25px;
-  transition: font-size 0.3s ease;
-
-  p {
-    text-align: center;
-  }
-}
-
-@media (max-width: 1100px) {
-  .text-container {
-    margin-left: 25px;
-    margin-right: 25px;
-    font-size: 18px; // Adjusted for better readability
-  }
-}
-
-@media (max-width: 1100px) {
-  .side-by-side-section {
-    flex-direction: column;
-
-    .image-container img {
-      height: auto;
-    }
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.youtube-section {
-  padding: 2rem;
-  background-color: #000; // fondo completamente negro
-  color: #ff1e1e; // rojo vivo para textos generales
-
-  h2 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: #ff1e1e;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.5rem;
-    border-bottom: 2px solid #ff1e1e;
-    display: inline-block;
-    padding-bottom: 5px;
-  }
-
-  .card {
-    background: #111; // fondo más oscuro para contraste
-    border: 2px solid #ff1e1e;
-    margin-bottom: 2rem;
-    border-radius: 10px;
-    padding: 1.5rem;
-    box-shadow: 0 0 10px #ff1e1e80;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    // --- NUEVO: Aplicar tamaño y separación consistentes ---
-    height: 100%;
-    box-sizing: border-box;
-
-    &:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 20px #ff1e1e;
-    }
-
-    .card-title {
-      font-size: 1.5rem;
-      color: #ffffff;
-      margin-bottom: 0.5rem;
-      font-family: 'Bebas Neue', sans-serif;
-      // height: 2em; // Opcional
-    }
-
-    .card-text {
-      font-size: 1rem;
-      color: #dddddd;
-      // --- NUEVO: Separación de 1.5cm entre texto y botón ---
-      margin-bottom: 1.5cm;
-      flex-grow: 1; // Empujar botón hacia abajo
-      // max-height: 80px; // Opcional
-      // overflow-y: auto; // Opcional
-    }
-
-    // --- CORREGIDO: Estilos específicos para el botón ebnn DENTRO de .youtube-section .card ---
-    .ebnn {
-      margin-top: auto; // Empujar al final del contenedor flexible
-      background-color: transparent;
-      border: 2px solid #ff1e1e;
-      color: #ff1e1e;
-      padding: 0.5rem 1.2rem;
-      border-radius: 8px;
-      font-size: 1rem;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      // --- NUEVO: Asegurar tamaño consistente del botón ---
-      min-width: 120px;
-      box-sizing: border-box;
-      align-self: center; // Centrar el botón horizontalmente
-
-      &:hover {
-        background-color: #ff1e1e;
-        color: #000;
-      }
-    }
-  }
-}
-
-// --- NUEVO: Asegurar que las columnas tengan espacio entre ellas ---
-// Asumiendo que usas un sistema tipo Bootstrap (.col-md-4)
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  // margin: 0 -0.75cm; // Mitad de 1.5cm para compensar el padding de las columnas
-  // gap: 1.5cm; // Método más moderno (puede no ser compatible con todos los navegadores antiguos)
-}
-
-.col-md-4 {
-  // padding: 0 0.75cm; // Mitad de 1.5cm de separación
-  // box-sizing: border-box;
-  margin-bottom: 1.5cm; // Separación vertical también
-  display: flex; // Hacer que las columnas sean contenedores flexibles
-}
-
-// --- NUEVO: Ajuste para las tarjetas de mods específicamente ---
-.mods-grid { // Si decides usar una clase diferente para el grid de mods
-  // gap: 1.5cm; // Aplicar separación directamente al grid
-  // O usar margins en .col-md-4 como se muestra arriba
-}
-
-// --- NUEVO: Ajuste para el contenedor de las tarjetas ---
-.container .row {
-  // gap: 1.5cm; // Aplicar separación directamente al grid de mods
-  // O usar margins/padding en .col-md-4
-}
-
-// Aquí puedes agregar estilos específicos para el componente
-// Spinner para carga de videos
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.loading-container {
-  padding: 40px 20px;
-
-  .spinner {
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #ff8000;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    animation: spin 2s linear infinite;
-    margin: 20px auto;
-  }
-}
+.aviso-canal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem 1rem; text-align: center; background: #2a070a; border-bottom: 1px solid var(--gold); }
+.aviso-canal p { margin: 0; font-size: 1.2rem; }
+.edition-video img { display: block; width: 100%; height: 100%; object-fit: cover; }

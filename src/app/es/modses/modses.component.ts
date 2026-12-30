@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../auth/user.service';
 import { AuthService } from '../../auth/auth.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ModMaestroService } from '../../services/mod-maestro.service';
 import { MigrationService } from '../../services/migration.service';
 import { CardService } from '../../services/card.service';
 import { ModCompleto } from '../../models/mod.model';
+
+import { videoInsertable } from '../youtube';
 
 @Component({
   selector: 'app-modses',
@@ -22,17 +24,54 @@ export class ModsesComponent implements OnInit {
   public showDonateModal = false;
   public itemToDownload: any = null;
 
+  public filtro: 'todos' | 'gow1' | 'gow2' = 'todos';
+  public busqueda = '';
+  readonly filtros = [
+    { id: 'todos', nombre: 'Todos' },
+    { id: 'gow1', nombre: 'God of War' },
+    { id: 'gow2', nombre: 'God of War II' }
+  ] as const;
+
+  // Archivos locales cuyo nombre no coincide con el de Firebase Storage.
+  private readonly respaldos: Record<string, string> = {
+    'GODARMOR.jpg': 'go.jpg',
+    'WRA.png': 'HEPHAESTUS WRATH SKIN.webp',
+    '11111.png': 'Leviathan.webp'
+  };
+
+  get visibles(): any[] {
+    const texto = this.busqueda.trim().toLowerCase();
+    return this.allItems.filter(item =>
+      (this.filtro === 'todos' || item.juego === this.filtro) &&
+      (item.title || '').toLowerCase().includes(texto));
+  }
+
+  // Si Firebase Storage no entrega la imagen, usa la copia local y, si no hay, el retrato de Kratos.
+  usarRespaldo(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    const intento = Number(img.dataset['intento'] ?? 0);
+    if (intento > 1) return;
+    const archivo = decodeURIComponent(img.src.split('?')[0]).split('/').pop() ?? '';
+    img.dataset['intento'] = String(intento + 1);
+    img.src = intento === 0
+      ? 'assets/img/' + (this.respaldos[archivo] ?? archivo)
+      : 'assets/img/ico.webp';
+  }
+
   constructor(
     private authService: AuthService,
     private userService: UserService,
     private router: Router,
     private modMaestroService: ModMaestroService,
     private migrationService: MigrationService,
-    private cardService: CardService
+    private cardService: CardService,
+    private route: ActivatedRoute
   ) {}
 
   async ngOnInit(): Promise<void> {
     this.email = this.userService.getUserEmail();
+    const juego = this.route.snapshot.queryParamMap.get('juego');
+    if (juego === 'gow1' || juego === 'gow2') this.filtro = juego;
     await this.loadMods();
   }
 
@@ -62,7 +101,9 @@ export class ModsesComponent implements OnInit {
       nombre: mod.nombre,
       imagen: mod.imagen,
       descripcion: mod.descripcion,
+      juego: mod.juego,
       link: mod.link,
+      video: videoInsertable(mod.video),
       fechaCreacion: mod.fechaCreacion,
       activo: mod.activo,
       detalles: mod.detalles,

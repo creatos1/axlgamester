@@ -1,172 +1,125 @@
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-
-<section>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-black">
-    <div class="container">
-      <a class="navbar-brand" href="/home">
-        <img src="../../assets/img/22222.png" class="navbar-logo" alt="Logo">
-      </a>
-      <button class="navbar-toggler" type="button" (click)="toggleVertical()">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" [class.show]="isVertical">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="/home.es">Inicio</a>
-          </li>
-          <li class="nav-item ">
-            <a class="nav-link" href="https://www.youtube.com/@AxlGamester">Youtube</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/mods.es">Mods</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/galeria.es">Galería</a>
-          </li>
-          <li class="nav-item ">
-            <a class="nav-link" href="/donacion.es">Donación</a>
-          </li>
-          <li class="nav-item ">
-            <a class="nav-link" href="/acerca.es">Acerca</a>
-          </li>        
-          <li class="nav-item ">
-            <a class="nav-link" href="/essesion.es">Iniciar Sesión</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-</section>
+<app-nav></app-nav>
 
 <section class="sesion">
+  <video class="fondo" autoplay loop playsinline [muted]="true" poster="assets/lite/login.webp" aria-hidden="true"><source src="assets/lite/login.mp4" type="video/mp4"></video>
   <div id="contenedor">
     <div id="central">
       <div id="login">
         <div class="titulo">
-          REGISTRO DE USUARIO
+          {{ 'REGISTRO DE USUARIO' | t }}
         </div>
         <form [formGroup]="form" (ngSubmit)="submit()">
-          <a style="color:white">Correo electrónico</a>
-          <input type="email" formControlName="email">
+          <label for="email">{{ 'Correo electrónico' | t }}</label>
+          <input id="email" type="email" formControlName="email">
           <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
             <small *ngIf="form.get('email')?.hasError('required')" style="color:rgb(255, 0, 0)">
-              Este campo es requerido
+              {{ 'Este campo es requerido' | t }}
             </small>
             <small *ngIf="form.get('email')?.hasError('email')" style="color:rgb(255, 0, 0)">
-              El correo debe ser válido
+              {{ 'El correo debe ser válido' | t }}
             </small>
           </div>
 
-          <br>
-
-          <a style="color:white">Contraseña</a>
-          <input type="password" formControlName="password" (input)="calculatePasswordStrength(form.get('password')?.value)">
+          <label for="password">{{ 'Contraseña' | t }}</label>
+          <input id="password" type="password" formControlName="password" (input)="calculatePasswordStrength(form.get('password')?.value)">
           <div *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
             <small *ngIf="form.get('password')?.hasError('required')" style="color:rgb(255, 0, 0)">
-              Este campo es requerido
+              {{ 'Este campo es requerido' | t }}
             </small>
             <small *ngIf="form.get('password')?.hasError('minLength')" style="color:rgb(255, 0, 0)">
-              Debe tener al menos 8 caracteres
+              {{ 'Debe tener al menos 8 caracteres' | t }}
             </small>
             <small *ngIf="form.get('password')?.hasError('uppercase')" style="color:rgb(255, 0, 0)">
-              Debe incluir al menos una mayúscula
+              {{ 'Debe incluir al menos una mayúscula' | t }}
             </small>
             <small *ngIf="form.get('password')?.hasError('lowercase')" style="color:rgb(255, 0, 0)">
-              Debe incluir al menos una minúscula
+              {{ 'Debe incluir al menos una minúscula' | t }}
             </small>
-            <small *ngIf="form.get('password')?.hasError('specialChar')" style="color:rgb(255, 0, 0)">
-              Debe incluir un carácter especial
+            <small *ngIf="form.get('password')?.hasError('number')" style="color:rgb(255, 0, 0)">
+              {{ 'Debe incluir al menos un número' | t }}
             </small>
-            <small *ngIf="form.get('password')?.hasError('consecutiveNumbers')" style="color:rgb(255, 0, 0)">
-              No se permiten números consecutivos
-            </small>
-            <small *ngIf="form.get('password')?.hasError('consecutiveLetters')" style="color:rgb(255, 0, 0)">
-              No se permiten letras consecutivas
+            <small *ngIf="form.get('password')?.hasError('special')" style="color:rgb(255, 0, 0)">
+              {{ 'Debe incluir un carácter especial' | t }}
             </small>
           </div>
 
           <div *ngIf="passwordStrength">
-            <small style="color:green" *ngIf="passwordStrength === 'alta'">CONTRASEÑA: TITÁNICA</small>
-            <small style="color:rgb(255, 204, 0)" *ngIf="passwordStrength === 'media'">CONTRASEÑA: ESPARTANA</small>
-            <small style="color:red" *ngIf="passwordStrength === 'baja'">CONTRASEÑA: MORTAL</small>
+            <small style="color:green" *ngIf="passwordStrength === 'alta'">{{ 'CONTRASEÑA: TITÁNICA' | t }}</small>
+            <small style="color:rgb(255, 204, 0)" *ngIf="passwordStrength === 'media'">{{ 'CONTRASEÑA: ESPARTANA' | t }}</small>
+            <small style="color:red" *ngIf="passwordStrength === 'baja'">{{ 'CONTRASEÑA: MORTAL' | t }}</small>
           </div>
 
-          <br>
-
-          <a style="color:white">Confirmar Contraseña</a>
-          <input type="password" formControlName="confirmPassword" />
+          <label for="confirmPassword">{{ 'Confirmar Contraseña' | t }}</label>
+          <input id="confirmPassword" type="password" formControlName="confirmPassword" />
           <div *ngIf="form.get('confirmPassword')?.touched && form.get('confirmPassword')?.invalid">
             <small *ngIf="form.get('confirmPassword')?.hasError('required')" style="color:rgb(255, 0, 0)">
-              Este campo es requerido
+              {{ 'Este campo es requerido' | t }}
             </small>
             <small *ngIf="form.get('confirmPassword')?.hasError('injection')" style="color:rgb(255, 0, 0)">
-              Contenido no válido detectado
+              {{ 'Contenido no válido detectado' | t }}
             </small>
           </div>
           <div *ngIf="!passwordsMatch() && form.get('confirmPassword')?.touched">
-            <small style="color:rgb(255, 0, 0)">Las contraseñas no coinciden</small>
+            <small style="color:rgb(255, 0, 0)">{{ 'Las contraseñas no coinciden' | t }}</small>
           </div>
 
 
           <!-- Botón para mostrar términos -->
 <div style="margin-top: 10px;">
   <button type="button" (click)="mostrarTerminos = !mostrarTerminos" class="desplegable">
-    {{ mostrarTerminos ? 'Ocultar Términos y Condiciones' : 'Ver Términos y Condiciones' }}
+    {{ (mostrarTerminos ? 'Ocultar Términos y Condiciones' : 'Ver Términos y Condiciones') | t }}
   </button>
   <div *ngIf="mostrarTerminos" class="texto-legal">
-    <p><strong>Términos y Condiciones</strong></p>
-    <p>Al registrarte, aceptas cumplir con las normas de uso del sitio. Está prohibido el uso malintencionado del servicio. Nos reservamos el derecho de suspender cuentas que infrinjan estas reglas.</p>
+    <p><strong>{{ 'Términos y Condiciones' | t }}</strong></p>
+    <p>{{ 'Al registrarte, aceptas cumplir con las normas de uso del sitio. Está prohibido el uso malintencionado del servicio. Nos reservamos el derecho de suspender cuentas que infrinjan estas reglas.' | t }}</p>
   </div>
 </div>
 
 <!-- Botón para mostrar aviso -->
 <div style="margin-top: 10px;">
   <button type="button" (click)="mostrarAviso = !mostrarAviso" class="desplegable">
-    {{ mostrarAviso ? 'Ocultar Aviso de Privacidad' : 'Ver Aviso de Privacidad' }}
+    {{ (mostrarAviso ? 'Ocultar Aviso de Privacidad' : 'Ver Aviso de Privacidad') | t }}
   </button>
   <div *ngIf="mostrarAviso" class="texto-legal">
-    <p><strong>Aviso de Privacidad</strong></p>
-    <p>Tu información será tratada de forma confidencial. Solo se utilizará para crear y administrar tu cuenta, y no será compartida con terceros sin tu consentimiento.</p>
+    <p><strong>{{ 'Aviso de Privacidad' | t }}</strong></p>
+    <p>{{ 'Tu información será tratada de forma confidencial. Solo se utilizará para crear y administrar tu cuenta, y no será compartida con terceros sin tu consentimiento.' | t }}</p>
   </div>
 </div>
 
 <!-- Checkbox de aceptación -->
 <div style="margin-top: 10px; color: white;">
-  <label>
-    <input type="checkbox" formControlName="acceptTerms" style="margin-right: 5px;">
-    Acepto los términos y condiciones y el aviso de privacidad.
+  <label class="acepto">
+    <input type="checkbox" formControlName="acceptTerms">
+    {{ 'Acepto los términos y condiciones y el aviso de privacidad.' | t }}
   </label>
 </div>
 
 
-          <button type="submit" title="Registrar" [disabled]="form.invalid || isLoading">
-            <span *ngIf="!isLoading">Registrarse</span>
-            <span *ngIf="isLoading">Registrando...</span>
+          <button type="submit" [title]="'Registrar' | t" [disabled]="form.invalid || isLoading">
+            <span *ngIf="!isLoading">{{ 'Registrarse' | t }}</span>
+            <span *ngIf="isLoading">{{ 'Registrando...' | t }}</span>
           </button>
-
-          <br><br>
 
           <div *ngIf="isLoading" style="text-align:center; color: white;">
             <i class="fas fa-spinner fa-spin" style="font-size: 24px;"></i>
-            <p>Creando tu cuenta...</p>
+            <p>{{ 'Creando tu cuenta...' | t }}</p>
           </div>
 
           <div style="text-align:center" *ngIf="errorMessage" style="color:rgb(255, 0, 0)">
-            {{ errorMessage }}
+            {{ errorMessage | t }}
           </div>
 
           <div style="text-align:center;" *ngIf="successMessage" style="color:green">
-            {{ successMessage }}
+            {{ successMessage | t }}
           </div>
         </form>
 
         <div class="pie-form">
-          <a href="/essesion.es">¿Ya tienes cuenta? Inicia sesión</a>
+          <a routerLink="/essesion.es">{{ '¿Ya tienes cuenta? Inicia sesión' | t }}</a>
         </div>
 
         <div class="inferior">
-          <a href="/home.es">Volver</a>
+          <a routerLink="/home.es">{{ 'Volver' | t }}</a>
         </div>
       </div>
     </div>

@@ -1,228 +1,91 @@
-<link rel="icon" type="image/png" href="assets/icon.png" />
+<app-nav></app-nav>
 
-<link
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-  rel="stylesheet"
-/>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-  rel="stylesheet"
-/>
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-/>
-
-<body>
-  <!-- Contenedor de partículas -->
-
-  <section>
-    <section>
-      <app-nav></app-nav>
-      <!-- Ensure this tag is correct -->
-    </section>
-    <audio id="myAudio" loop preload="none" loading="lazy">
-      <source src="../../assets/sound/sound.mp3" type="audio/mpeg" />
-      Tu navegador no soporta el elemento de audio.
-    </audio>
-    <button class="audio-button" (click)="toggleAudio()">
-      <img [src]="audioIconSrc" alt="Audio" />
-    </button>
-
-    <div id="video-container">
-      <video
-        id="video"
-        playsinline
-        muted
-        loop
-        poster="../../assets/img/lol.webp"
-        preload="metadata"
-        loading="lazy"
-        onloadeddata="this.play()"
-        style="object-fit: cover; width: 100%; height: 100%;"
-      >
-        <source src="../../assets/img/2.mp4" type="video/mp4" />
-      </video>
-      <section>
-        <div class="g">
-          Bienvenido a la página web de <br />AXL GAMESTER
-          <div>
-            <a href="https://www.youtube.com/@AxlGamester" Target="_blank">
-              <button class="eb">
-                <i class="fab fa-youtube"></i>
-                Canal de Youtube
-              </button>
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
-  </section>
-  <script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2524200979329442"
-    crossorigin="anonymous"
-  ></script>
-  <!-- Gamester -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-2524200979329442"
-    data-ad-slot="3498720631"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-
-  <section class="sec">
-        <br /><br />
-    <br /><br /><br /><br /><br />
-    <h1 class="g">DESCUBRE ALGUNOS MODS HECHOS POR AXL GAMESTER</h1>
-    <br /><br /><br />
-
-    <div class="container">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="card">
-            <img src="../../assets/img/2.webp" class="card-img-top" alt="Baby Shark Mod" loading="lazy" />
-            <div class="card-body">
-              <h5 class="card-title">BABY SHARK</h5>
-              <p class="card-text">God of War II</p>
-              <div>
-                <a href="/mods.es" Target="_blank">
-                  <button class="ebnn">Ver más</button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card">
-            <img
-              src="../../assets/img/DOMINUS.webp"
-              class="card-img-top"
-              alt="Dominus Mod"
-              loading="lazy"
-            />
-            <div class="card-body">
-              <h5 class="card-title">DOMINUS</h5>
-              <p class="card-text">God of War I</p>
-              <div>
-                <a href="/mods.es" Target="_blank">
-                  <button class="ebnn">Ver más</button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card">
-            <img
-              src="../../assets/img/ath.webp"
-              class="card-img-top"
-              alt="Ghost Athena Mod"
-              loading="lazy"
-            />
-            <div class="card-body">
-              <h5 class="card-title">GHOST ATHENA</h5>
-              <p class="card-text">God of War II</p>
-              <div>
-                <a href="/mods.es" Target="_blank">
-                  <button class="ebnn">Ver más</button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card">
-            <img src="../../assets/img/go.jpg" class="card-img-top" alt="..." />
-            <div class="card-body">
-              <h5 class="card-title">GOD ARMOR GOLD</h5>
-              <p class="card-text">God of War II</p>
-              <div>
-                <a href="/mods.es" Target="_blank">
-                  <button class="ebnn">Ver más</button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card">
-            <img
-              src="../../assets/img/kratosblue.webp"
-              class="card-img-top"
-              alt="..."
-            />
-            <div class="card-body">
-              <h5 class="card-title">BLUE KRATOS</h5>
-              <p class="card-text">God of War I</p>
-              <div>
-                <a href="/mods.es" Target="_blank">
-                  <button class="ebnn">Ver más</button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card">
-            <img
-              src="../../assets/img/KRATOS REMASTERED.webp"
-              class="card-img-top"
-              alt="..."
-            />
-            <div class="card-body">
-              <h5 class="card-title">KRATOS REMASTERED</h5>
-              <p class="card-text">God of War I</p>
-              <div>
-                <a href="/mods.es" Target="_blank">
-                  <button class="ebnn">Ver más</button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <video [src]="video" [autoplay]="conMovimiento" loop playsinline [muted]="true" poster="assets/lite/hero.webp" preload="metadata" aria-hidden="true"></video>
+    <div class="embers" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="gow-kicker">{{ 'Mods · Skins · Armas' | t }}</p>
+      <img class="hero-logo" src="assets/img/GOW LOGO.png" alt="God of War">
+      <h1 id="hero-title" class="gow-title">Axl Gamester</h1>
+      <div class="omega-divider" aria-hidden="true">Ω</div>
+      <div class="actions">
+        <a class="gow-btn" routerLink="/mods.es">{{ 'Explorar mods' | t }}</a>
+        <a class="gow-btn gow-btn--stone" href="https://www.youtube.com/@GamesterAxl" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> {{ 'Canal de YouTube' | t }}</a>
       </div>
     </div>
-    <br />
   </section>
-  <section class="fb">
-    <!-- Otro contenido de la sección -->
-    <div class="cc">
-      <h2>
-        DESCARGA GOD OF WAR® AXL EDITION Ver.0.1<br />
-        CON NUEVAS SKINS, ARMAS, MODELOS, ETC. GRATIS:
-      </h2>
-      <section>
-        <div>
-          <a href="https://www.youtube.com/watch?v=z9IIZ91xxKg" Target="_blank">
-            <button class="ebnn">Descarga</button>
-          </a>
+  <div class="greek-border" aria-hidden="true"></div>
+
+  <aside class="aviso-canal">
+    <p><strong>{{ 'Mi canal principal «Axl Gamester» fue eliminado.' | t }}</strong> {{ 'Ahora me encuentras en «Gamester Axl».' | t }}</p>
+    <a class="gow-btn" href="https://www.youtube.com/@GamesterAxl" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> {{ 'Ir al canal nuevo' | t }}</a>
+  </aside>
+
+  <section class="band sagas" aria-labelledby="saga-title">
+    <p class="gow-kicker">{{ 'Elige tu batalla' | t }}</p>
+    <h2 class="gow-title" id="saga-title">{{ 'La saga' | t }}</h2>
+    <div class="omega-divider" aria-hidden="true">Ω</div>
+    <div class="saga-grid">
+      <a *ngFor="let saga of sagas" class="saga gow-frame" routerLink="/mods.es" [queryParams]="{ juego: saga.id }">
+        <img class="saga-art" [src]="saga.image" alt="" loading="lazy">
+        <img class="saga-logo" [src]="saga.logo" [alt]="saga.name">
+        <span>{{ 'Ver mods' | t }}</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band mods" aria-labelledby="mods-title">
+    <p class="gow-kicker">{{ 'Forjados por Axl' | t }}</p>
+    <h2 class="gow-title" id="mods-title">{{ 'Mods destacados' | t }}</h2>
+    <div class="omega-divider" aria-hidden="true">Ω</div>
+    <div class="card-grid">
+      <article *ngFor="let mod of featuredMods" class="mod gow-frame">
+        <img [src]="mod.image" [alt]="mod.title" loading="lazy" decoding="async">
+        <div class="mod-body">
+          <h3>{{ mod.title }}</h3>
+          <p>{{ mod.game }}</p>
+          <a class="gow-btn" routerLink="/mods.es">{{ 'Ver más' | t }}</a>
         </div>
-      </section>
+      </article>
     </div>
   </section>
-  <section class="side-by-side-section">
-    <div class="image-container">
-      <img src="../../assets/img/menu1.webp" alt="Imagen" />
-    </div>
-    <div class="text-container">
-      <p style="color: red">ACERCA DE MI:</p>
-      <p>
-        SOY UN ESTUDIANTE DE PROGRAMACIÓN QUE INTENTA CUMPLIR SUS SUEÑOS, ASÍ
-        COMO TAMBIEN, COMPARTIR LO QUE DISEÑO, CREO Y CONSTRUYO, ME ENCANTA LA
-        PROGRAMACIÓN, EL DISEÑO Y LA EDICIÓN DE CONTENIDO DIGITAL.
-      </p>
-      <button class="ebnn" target="_blank" id="enviarCorreo">
-        Enviar correo
-      </button>
+
+  <section class="band arsenal" aria-labelledby="arsenal-title">
+    <p class="gow-kicker">{{ 'Armas de los dioses' | t }}</p>
+    <h2 class="gow-title" id="arsenal-title">{{ 'El arsenal' | t }}</h2>
+    <div class="omega-divider" aria-hidden="true">Ω</div>
+    <div class="arsenal-grid">
+      <figure *ngFor="let weapon of arsenal">
+        <img [src]="weapon.image" [alt]="weapon.name" loading="lazy" decoding="async">
+        <figcaption>{{ weapon.name }}</figcaption>
+      </figure>
     </div>
   </section>
-  <app-footer></app-footer>
-</body>
+
+  <section class="edition" aria-labelledby="download-title">
+    <div class="embers" aria-hidden="true"></div>
+    <div class="edition-text">
+      <p class="gow-kicker">{{ 'Descarga gratis' | t }}</p>
+      <h2 class="gow-title" id="download-title">God of War<br>AXL Edition</h2>
+      <p>{{ 'Versión 0.1, con nuevas skins, armas y modelos.' | t }}</p>
+      <a class="gow-btn" href="https://www.youtube.com/@GamesterAxl" target="_blank" rel="noopener noreferrer">{{ 'Ir al canal nuevo' | t }}</a>
+    </div>
+    <div class="edition-video gow-frame">
+      <img src="assets/img/GOD OF WAR AXL EDITION.webp" alt="" loading="lazy">
+    </div>
+  </section>
+  <div class="greek-border" aria-hidden="true"></div>
+
+  <section class="about" aria-labelledby="about-title">
+    <img src="assets/img/h1.webp" alt="" loading="lazy">
+    <div>
+      <p class="gow-kicker">{{ 'El forjador' | t }}</p>
+      <h2 class="gow-title" id="about-title">{{ 'Acerca de mí' | t }}</h2>
+      <div class="omega-divider" aria-hidden="true">Ω</div>
+      <p>{{ 'Soy un estudiante de programación que comparte lo que diseña, crea y construye. Me encantan la programación, el diseño y la edición de contenido digital.' | t }}</p>
+      <a class="gow-btn gow-btn--stone" href="mailto:www.gamercracks@gmail.com">{{ 'Enviar correo' | t }}</a>
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

@@ -7,6 +7,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { EsModule } from './es/es.module';
 import { AppComponent } from './app.component';
+import { InicioComponent } from './inicio/inicio.component';
 import { SharedModule } from './shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
@@ -20,7 +21,7 @@ import { routes } from './app.routes';
 import { SslService } from './services/ssl.service';
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, InicioComponent],
   imports: [
     BrowserModule,
     RouterModule.forRoot(routes),

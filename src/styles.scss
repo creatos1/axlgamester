@@ -1,9 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
 
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
 /* Estilos de seguridad */
 .security-warning {
   border: 2px solid #ff4444 !important;
@@ -40,3 +39,125 @@ input, textarea, [contenteditable] {
   -ms-user-select: text;
   user-select: text;
 }
+
+/* El contenido debe poder seleccionarse y los controles deben ser navegables. */
+body {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button, a, input, select, textarea {
+  &:focus-visible {
+    outline: 3px solid #ffd54a;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Tema God of War (compartido por todas las páginas) ===== */
+@font-face { font-family: 'GodOfWar'; src: url('assets/font/GODOFWAR.TTF') format('truetype'); font-display: swap; }
+
+:root {
+  --blood: #b3101a;
+  --blood-bright: #e2222d;
+  --gold: #c9a35b;
+  --gold-soft: rgba(201, 163, 91, .38);
+  --bone: #efe6d4;
+  --ash: #b9ad99;
+  --night: #080605;
+  --font-title: 'GodOfWar', 'Cinzel', serif;
+  --font-label: 'Cinzel', serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+  --greek: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 13H24V1H4V9H18V5H10' fill='none' stroke='%23c9a35b' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+body { background: var(--night); }
+
+/* Greca griega como separador */
+.greek-border { height: 14px; background: var(--greek) repeat-x center; opacity: .75; }
+
+.gow-title,
+.mat-typography .gow-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--bone);
+  text-shadow: 0 2px 0 #3a0004, 0 0 28px rgba(226, 34, 45, .55), 0 6px 18px #000;
+}
+.gow-kicker { margin: 0 0 .6rem; color: var(--gold); font: 700 .85rem var(--font-label); letter-spacing: .42em; text-align: center; text-transform: uppercase; }
+.omega-divider { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1rem auto 2.5rem; color: var(--blood-bright); font: 700 1.7rem var(--font-label); }
+.omega-divider::before, .omega-divider::after { content: ''; width: min(9rem, 22vw); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.omega-divider::after { transform: scaleX(-1); }
+
+.gow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 3rem;
+  padding: .7rem 1.8rem;
+  border: 0;
+  clip-path: polygon(.8rem 0, calc(100% - .8rem) 0, 100% 50%, calc(100% - .8rem) 100%, .8rem 100%, 0 50%);
+  background: linear-gradient(180deg, #d0202a 0%, #8c0a12 55%, #55040a 100%);
+  color: #fff4dc;
+  font: 700 .9rem var(--font-label);
+  letter-spacing: .14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px #000;
+  cursor: pointer;
+  transition: filter .2s ease, transform .2s ease;
+}
+.gow-btn:hover { color: #fff; filter: brightness(1.3); transform: translateY(-2px); }
+.gow-btn--stone { background: linear-gradient(180deg, #4a4138 0%, #241e19 60%, #110d0a 100%); }
+
+.gow-frame {
+  position: relative;
+  border: 1px solid var(--gold-soft);
+  outline: 1px solid rgba(201, 163, 91, .16);
+  outline-offset: 4px;
+  background: linear-gradient(160deg, #17110d 0%, #080605 70%);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, .65), inset 0 0 40px rgba(0, 0, 0, .6);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.gow-frame:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 26px 55px rgba(0, 0, 0, .75), 0 0 30px rgba(179, 16, 26, .45); }
+
+/* Brasas que suben */
+.embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.embers::before, .embers::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -300px 0;
+  background-image: radial-gradient(2px 2px at 20px 30px, #ff8a3c, transparent), radial-gradient(1.5px 1.5px at 130px 180px, #ff4a2a, transparent), radial-gradient(2.5px 2.5px at 230px 90px, #ffb45a, transparent), radial-gradient(1px 1px at 280px 260px, #ff6a3c, transparent);
+  background-size: 300px 300px;
+  animation: embers 11s linear infinite;
+}
+.embers::after { background-position: 140px 110px; animation-duration: 17s; opacity: .6; }
+@keyframes embers { to { transform: translateY(-300px); } }
+
+/* El espaciado entre letras separa las letras árabes, que deben ir unidas. */
+html[lang='ar'] * { letter-spacing: normal !important; }
+html[lang='ar'] .gow-btn, html[lang='ar'] .gow-kicker { font-size: 1rem; }

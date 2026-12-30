@@ -8,7 +8,7 @@ const isProduction = typeof window !== 'undefined' &&
 
 export const environment = {
   production: isProduction,
-  youtubeChannelId: 'UCU6JmBJ7J8WeuwBOrJmeMKA',
+  youtubeChannelId: 'UC37FaA1zkfgr9mWtZnvxCIQ',
   firebaseConfig: {    
     apiKey: "AIzaSyDjn_vBgS__i94WVb1Vveqs1fW3ipBHR3c",
     authDomain: "axlgamester.firebaseapp.com",
@@ -22,7 +22,7 @@ export const environment = {
 
 export const dev = {
   production: false,
-  youtubeChannelId: 'UCU6JmBJ7J8WeuwBOrJmeMKA',
+  youtubeChannelId: 'UC37FaA1zkfgr9mWtZnvxCIQ',
   firebaseConfig: {    
     apiKey: "AIzaSyDjn_vBgS__i94WVb1Vveqs1fW3ipBHR3c",
     authDomain: "axlgamester.firebaseapp.com",

@@ -47,3 +47,14 @@ Thumbs.db
 .runtimeconfig.json
 
 .vercel
+
+# Secretos locales
+.env
+.env.local
+.env.*
+!.env.example
+
+# Herramienta de modding de God of War: es de terceros y no forma parte de la web
+/GoWToolkit/
+/god_of_war_browser/
+/gow-mods/

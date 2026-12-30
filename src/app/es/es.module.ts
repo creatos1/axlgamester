@@ -7,6 +7,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedModule } from '../shared/shared.module';
 import { SecurityInterceptor } from '../auth/security.interceptor';
 import { SafeInputDirective } from '../auth/safe-input.directive';
+import { RecorteComponent } from './recorte/recorte.component';
+import { TPipe } from '../i18n/t.pipe';
 import { SafeUrlPipe } from './safe-url.pipe';
 
 import { EssesionComponent } from './essesion/essesion.component';
@@ -36,6 +38,7 @@ import { PasswordResetComponent } from './password-reset/password-reset.componen
     DonacionesComponent,
     AcercaesComponent,
     AdminComponent,
+    RecorteComponent,
     FooterComponent,
     EsregistroComponent,
     EssesionComponent,
@@ -51,6 +54,7 @@ import { PasswordResetComponent } from './password-reset/password-reset.componen
     HttpClientModule,
     BrowserAnimationsModule,
     SharedModule,
+    TPipe,
     CardListComponent, // ✅ Importa aquí el componente standalone (NO en declarations)
   ],
   providers: [

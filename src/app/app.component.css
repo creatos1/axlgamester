@@ -1,0 +1,7 @@
+.audio-button { position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); z-index: 90; width: 3.35rem; height: 3.35rem; padding: .55rem; border: 1px solid var(--gold); border-radius: 50%; background: rgba(0, 0, 0, .8); cursor: pointer; }
+.audio-button img { width: 100%; height: 100%; object-fit: contain; }
+.idioma { position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: calc(clamp(1rem, 3vw, 2rem) + 4rem); z-index: 91; display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+.idioma-boton { width: 3.35rem; height: 3.35rem; border: 1px solid var(--gold); border-radius: 50%; background: rgba(0, 0, 0, .8); color: var(--gold); font-size: 1.4rem; cursor: pointer; }
+.idioma-menu { margin: 0; padding: .3rem; list-style: none; border: 1px solid var(--gold); background: #0d0a08; }
+.idioma-menu button { width: 100%; min-width: 9rem; padding: .6rem 1rem; border: 0; background: none; color: var(--bone); font: 1.05rem var(--font-body); cursor: pointer; }
+.idioma-menu button:hover, .idioma-menu button.activo { background: var(--blood); }

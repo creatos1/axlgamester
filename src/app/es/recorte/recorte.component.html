@@ -1,0 +1,24 @@
+<div class="fondo">
+  <div class="ventana" role="dialog" aria-modal="true" [attr.aria-label]="'Ajusta tu imagen' | t">
+    <h3>{{ 'Ajusta tu imagen' | t }}</h3>
+    <p>{{ 'Arrastra la foto y usa el zoom. Lo que quede dentro del marco es lo que se verá.' | t }}</p>
+
+    <div class="escenario" dir="ltr" tabindex="0" (pointerdown)="empezar($event)" (pointermove)="arrastrar($event)"
+         (pointerup)="soltar()" (pointercancel)="soltar()" (wheel)="rueda($event)" (keydown)="teclas($event)">
+      <div #marco class="marco">
+        <img #foto [src]="url" [ngStyle]="lista ? estilo : {}" alt="" draggable="false" (load)="cargada()" (error)="error = true">
+        <div class="borde" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <p *ngIf="error" role="alert" class="error">{{ 'No se pudo abrir esa imagen.' | t }}</p>
+    <label class="zoom">Zoom
+      <input type="range" min="1" max="4" step="0.01" [value]="zoom" (input)="cambiarZoom(+$any($event.target).value)">
+    </label>
+
+    <div class="botones">
+      <button type="button" class="gow-btn gow-btn--stone" (click)="cerrar()">{{ 'Cancelar' | t }}</button>
+      <button type="button" class="gow-btn" [disabled]="!lista" (click)="aceptar()">{{ 'Usar esta imagen' | t }}</button>
+    </div>
+  </div>
+</div>

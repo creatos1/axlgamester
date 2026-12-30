@@ -29,12 +29,9 @@ export class AuthService {
     }
 
     const sanitizedEmail = this.securityService.sanitizeInput(email);
-    const passwordValidation = this.securityService.validatePassword(password);
 
-    if (!passwordValidation.isValid) {
-      throw new Error('Contraseña no válida: ' + passwordValidation.errors.join(', '));
-    }
-
+    // Al iniciar sesión no se aplica la política de contraseñas: Firebase decide
+    // si es correcta. La política solo corresponde al registro.
     const userCredential = await signInWithEmailAndPassword(this.auth, sanitizedEmail, password);
 
     return userCredential;

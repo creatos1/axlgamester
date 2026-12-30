@@ -5,6 +5,7 @@ export interface ModMaestro {
   descripcion: string;
   juego: 'gow1' | 'gow2';
   link?: string;
+  video?: string;
   fechaCreacion: Date;
   activo: boolean;
 }

@@ -19,16 +19,20 @@ export default async function handler(req, res) {
     const { channelId, part, type, order, maxResults } = req.query;
     
     // Usar la API key desde variables de entorno
-    const apiKey = process.env.YOUTUBE_API_KEY || req.query.key;
+    const apiKey = process.env.YOUTUBE_API_KEY;
 
     if (!apiKey || !channelId) {
       res.status(400).json({ error: 'Missing required parameters' });
       return;
     }
 
-    const youtubeUrl = `https://www.googleapis.com/youtube/v3/search?key=${apiKey}&channelId=${channelId}&part=${part}&type=${type}&order=${order}&maxResults=${maxResults}`;
+    const params = new URLSearchParams({ key: apiKey, channelId });
+    for (const [name, value] of Object.entries({ part, type, order, maxResults })) {
+      if (value) params.set(name, value);
+    }
+    const youtubeUrl = `https://www.googleapis.com/youtube/v3/search?${params}`;
 
-    console.log('🚀 Llamando a YouTube API:', youtubeUrl);
+    console.log('🚀 Llamando a YouTube API');
 
     const response = await fetch(youtubeUrl, {
       method: 'GET',
@@ -55,8 +59,7 @@ export default async function handler(req, res) {
   } catch (error) {
     console.error('❌ Error interno:', error);
     res.status(500).json({ 
-      error: 'Internal server error', 
-      message: error.message 
+      error: 'Internal server error'
     });
   }
 }

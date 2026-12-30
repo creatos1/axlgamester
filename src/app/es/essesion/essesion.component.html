@@ -1,96 +1,58 @@
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-
-<section>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-black">
-    <div class="container">
-      <a class="navbar-brand" href="/home">
-        <img src="../../assets/img/22222.png" class="navbar-logo" alt="Logo">
-      </a>
-      <button class="navbar-toggler" type="button" (click)="toggleVertical()">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" [class.show]="isVertical">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="/home.es">Inicio</a>
-          </li>
-          <li class="nav-item ">
-            <a class="nav-link" href="https://www.youtube.com/@AxlGamester">Youtube</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/mods.es">Mods</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/galeria.es">Galería</a>
-          </li>
-          <li class="nav-item ">
-            <a class="nav-link" href="/donacion.es">Donación</a>
-          </li>
-          <li class="nav-item ">
-            <a class="nav-link" href="/acerca.es">Acerca</a>
-          </li>        
-          <li class="nav-item ">
-            <a class="nav-link" href="/essesion.es">Iniciar Sesión</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-</section>
+<app-nav></app-nav>
 
 <section class="sesion">
+  <video class="fondo" autoplay loop playsinline [muted]="true" poster="assets/lite/login.webp" aria-hidden="true"><source src="assets/lite/login.mp4" type="video/mp4"></video>
   <div id="contenedor">
     <div id="central">
       <div id="login">
         <div class="titulo">
-          INICIO DE SESIÓN
+          {{ 'INICIO DE SESIÓN' | t }}
         </div>
         <form [formGroup]="form" (ngSubmit)="submit()">
           <div>
-            <label style="color:white" for="email">Correo Electrónico</label>
+            <label style="color:white" for="email">{{ 'Correo Electrónico' | t }}</label>
             <input id="email" formControlName="email" type="email" required />
             <div *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
-              <small style="color:rgb(255, 0, 0); text-align:center;" *ngIf="form.get('email')?.errors?.['required']">El correo es obligatorio.</small>
-              <small style="color:rgb(255, 0, 0); text-align:center;" *ngIf="form.get('email')?.errors?.['email']">Correo no válido.</small>
+              <small style="color:rgb(255, 0, 0); text-align:center;" *ngIf="form.get('email')?.errors?.['required']">{{ 'El correo es obligatorio.' | t }}</small>
+              <small style="color:rgb(255, 0, 0); text-align:center;" *ngIf="form.get('email')?.errors?.['email']">{{ 'Correo no válido.' | t }}</small>
             </div>
           </div>
 
           <div>
-            <label style="color:white" for="password">Contraseña</label>
+            <label style="color:white" for="password">{{ 'Contraseña' | t }}</label>
             <input id="password" formControlName="password" type="password" required />
             <div *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
-              <small style="color:rgb(255, 0, 0)" *ngIf="form.get('password')?.errors?.['required']">La contraseña es obligatoria.</small>
-              <small style="color:rgb(255, 0, 0)" *ngIf="form.get('password')?.errors?.['minlength']">La contraseña debe tener al menos 8 caracteres.</small>
+              <small style="color:rgb(255, 0, 0)" *ngIf="form.get('password')?.errors?.['required']">{{ 'La contraseña es obligatoria.' | t }}</small>
+              <small style="color:rgb(255, 0, 0)" *ngIf="form.get('password')?.errors?.['minlength']">{{ 'La contraseña debe tener al menos 8 caracteres.' | t }}</small>
             </div>
           </div>
 
           <button type="submit" [disabled]="form.invalid || isLoading">
-            <span *ngIf="!isLoading">Iniciar Sesión</span>
-            <span *ngIf="isLoading">Iniciando...</span>
+            <span *ngIf="!isLoading">{{ 'Iniciar Sesión' | t }}</span>
+            <span *ngIf="isLoading">{{ 'Iniciando...' | t }}</span>
           </button>
         </form>
 
         <div *ngIf="isLoading" style="text-align:center; color: white; margin-top: 10px;">
           <i class="fas fa-spinner fa-spin" style="font-size: 24px;"></i>
-          <p>Verificando credenciales...</p>
+          <p>{{ 'Verificando credenciales...' | t }}</p>
         </div>
 
         <div class="forgot-password">
           <button type="button" class="link-btn" (click)="goToPasswordReset()">
-            ¿Olvidaste tu contraseña?
+            {{ '¿Olvidaste tu contraseña?' | t }}
           </button>
         </div>
         <br>
-        <div style="color:rgb(255, 0, 0)" *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+        <div style="color:rgb(255, 0, 0)" *ngIf="errorMessage" class="error">{{ errorMessage | t }}</div>
         <br>
-        <div style="color:green; text-align:center;"*ngIf="successMessage" class="success">{{ successMessage }}</div>
+        <div style="color:green; text-align:center;"*ngIf="successMessage" class="success">{{ successMessage | t }}</div>
         <div class="pie-form">
 
-          <a href="/esregistro.es">¿No tienes Cuenta? Regístrate</a>
+          <a routerLink="/esregistro.es">{{ '¿No tienes Cuenta? Regístrate' | t }}</a>
         </div>
         <div class="inferior">
-          <a href="/home.es">Volver</a>
+          <a routerLink="/home.es">{{ 'Volver' | t }}</a>
         </div>
       </div>
 

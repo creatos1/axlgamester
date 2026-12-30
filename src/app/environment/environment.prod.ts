@@ -1,7 +1,7 @@
 
 export const environment = {
   production: true,
-  youtubeChannelId: 'UCU6JmBJ7J8WeuwBOrJmeMKA',
+  youtubeChannelId: 'UC37FaA1zkfgr9mWtZnvxCIQ',
   firebaseConfig: {    
     apiKey: "AIzaSyDjn_vBgS__i94WVb1Vveqs1fW3ipBHR3c",
     authDomain: "axlgamester.firebaseapp.com",

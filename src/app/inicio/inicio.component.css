@@ -1,149 +1,20 @@
-      .background {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-    }
-    #particles-js {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        z-index: 1;
-      }
-    .background-gif {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: right; /* Ajusta la posición del GIF a la derecha */
-    }
-    .centered-text {
-        text-align: center;
-        font-family: 'Bebas Neue', sans-serif; /* Fuente Bebas Neue */
-        color: rgba(255, 255, 255, 0.9); /* Color blanco con opacidad */
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Sombra */
-        font-size: 8vw; /* Tamaño de la fuente en relación con el ancho de la pantalla */
-        margin-bottom: 1vw; /* Margen inferior en relación con el ancho de la pantalla */
-    }
-    .logo-image {
-        width: 50vw; /* Ancho de la imagen en relación con el ancho de la pantalla */
-        max-width: 90%; /* Ancho máximo del 90% del contenedor */
-        height: auto; /* Altura automática */
-        margin-bottom: 1vw; /* Margen inferior en relación con el ancho de la pantalla */
-    }
-    .content {
-        position: relative;
-        z-index: 1;
-        padding-bottom: 6vw; /* Espacio para el footer en relación con el ancho de la pantalla */
-        text-align: center;
-    }
-    .language-selector {
-        border-color:white;
-        background-color:rgba(0, 0, 0, 0.822);
-        color:white;
-        padding-left: 20px;
-        padding-right: 20px;
-        padding-top: 5px;
-        padding-bottom: 5px;
-        cursor: pointer;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-        background-image: url('/assets/img/arrow.webp');
-        background-repeat: no-repeat;
-        background-position: right center;
-        background-size: 20px;
-        font-size: 16px;
-        outline: none;
-        transition: all 0.3s;
-        text-align: center;
-    }
-    .enter-button {
-        background-color: #000000b7; /* Color rojo */
-        color: rgb(255, 255, 255); /* Texto blanco */
-        border-color: white;
-        padding-left: 20px;
-        padding-right: 20px;
-        font-size: 20px; /* Tamaño del texto en píxeles */
-        cursor: pointer; /* Cursor de puntero al pasar sobre él */
-        
-    }
-    .enter-button:hover {
-        background-color: #ff0000; /* Color de fondo al pasar el mouse */
-        color: rgb(255, 255, 255); /* Texto blanco */
-    }
-    footer {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        text-align: center;
-        background-color: transparent;
-        padding: 4vw 0; /* Espacio superior e inferior en relación con el ancho de la pantalla */
-        margin: 0;
-        border: none;
-        padding-right: 30px;
-        padding-left: 30px;
-    }
-    .footer-image {
-        position: fixed;
-        bottom: 2vw; /* Margen inferior en relación con el ancho de la pantalla */
-        left: 2vw; /* Margen izquierdo en relación con el ancho de la pantalla */
-        width: 100px; /* Ancho de la imagen en relación con el ancho de la pantalla */
-        max-width: 50%; /* Ancho máximo del 30% del contenedor */
-        height: auto; /* Altura automática */
-        padding-right:5px ;
-    }
-    .centered-textt{
-        text-align: center;
-        font-family: 'Bebas Neue', sans-serif; /* Fuente Bebas Neue */
-        color: rgba(255, 0, 0, 0.9); /* Color blanco con opacidad */
-        text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.548); /* Sombra */
-        font-size: 2vw; /* Tamaño de la fuente en relación con el ancho de la pantalla */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600&display=swap');
 
-    }
-    @media screen and (orientation: landscape) {
-        .centered-text {
-            font-size: 6vw; /* Tamaño de letra grande para modo horizontal en relación con el ancho de la pantalla */
-        }
-    }
-
-    @media screen and (orientation: portrait) {
-        .centered-text {
-            font-size: 8vw; /* Tamaño de letra grande para modo vertical en relación con el ancho de la pantalla */
-        }
-        .logo-image {
-            width: 80vw; /* Ancho de la imagen para modo vertical en relación con el ancho de la pantalla */
-        }
-        /* Ajustar tamaño de botón para pantalla vertical */
-        .enter-button {
-            
-            font-size: 18px; /* Tamaño del texto en píxeles */
-        }
-        /* Ajustar tamaño de texto para pantalla vertical */
-        .language-selector p {
-            font-size: 24px; /* Tamaño del texto en píxeles */
-        }
-        .copy {
-            font-size: 10px;
-        }
-        .centered-textt{
-
-            text-align: center;
-            font-family: 'Bebas Neue', sans-serif; /* Fuente Bebas Neue */
-            color: rgba(255, 0, 0, 0.9); /* Color blanco con opacidad */
-            text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.548); /* Sombra */
-            font-size: 15px; /* Tamaño de la fuente en relación con el ancho de la pantalla */
-
-        }
-    }
+:host { display: block; min-height: 100vh; background: #020202; color: #fff; }
+.background { position: relative; display: grid; min-height: 100svh; place-items: center; overflow: hidden; isolation: isolate; background: #020202; }
+.background::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #020202 2%, rgba(2,2,2,.65) 44%, rgba(2,2,2,.12) 70%, rgba(2,2,2,.1)), linear-gradient(0deg, rgba(2,2,2,.82), transparent 40%); }
+.background-gif { position: absolute; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center right; }
+#particles-js { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.content { width: min(92%, 76rem); padding: 3rem 1.5rem 8rem; text-align: left; }
+.centered-text { max-width: 42rem; margin: 0; font: 400 clamp(3.5rem, 8vw, 8rem)/.9 'Bebas Neue', Impact, sans-serif; letter-spacing: .025em; text-transform: uppercase; text-shadow: 0 5px 32px #000; }
+.logo-image { display: block; width: min(42rem, 78vw); margin: 1rem 0 2rem; filter: drop-shadow(0 8px 22px #000); }
+.language-selector, .enter-button { min-height: 3rem; border: 1px solid rgba(255,255,255,.72); border-radius: 2px; color: #fff; background: rgba(4,4,4,.72); font: 600 1rem 'Oswald', Arial, sans-serif; letter-spacing: .04em; }
+.language-selector { min-width: 12.5rem; padding: .5rem .8rem; }
+.enter-button { margin-left: .5rem; padding: .5rem 1.35rem; cursor: pointer; transition: background .2s ease, border .2s ease, transform .2s ease; }
+.enter-button:hover { border-color: #e50914; background: #e50914; transform: translateY(-2px); }
+.footer-image { position: absolute; bottom: 2rem; left: clamp(1rem, 4vw, 4rem); width: min(12rem, 34vw); filter: drop-shadow(0 5px 15px #000); transition: transform .2s ease; }
+.footer-image:hover { transform: scale(1.06); }
+footer { position: absolute; right: 1rem; bottom: 1.4rem; left: 1rem; text-align: center; }
+.centered-textt { margin: 0; color: #e50914; font: 400 clamp(1.1rem, 2vw, 1.8rem) 'Oswald', Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 650px) { .background::before { background: linear-gradient(0deg, rgba(2,2,2,.9), rgba(2,2,2,.25)); } .content { padding-top: 8rem; text-align: center; } .logo-image { margin-inline: auto; } .language-selector, .enter-button { display: block; width: min(100%, 19rem); margin: .7rem auto 0; } .footer-image { width: 7rem; } footer { display: none; } }
+.enter-button:disabled { opacity: .45; cursor: not-allowed; }

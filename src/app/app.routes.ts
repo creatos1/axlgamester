@@ -10,12 +10,14 @@ import { EsregistroComponent } from './es/esregistro/esregistro.component';
 import { NgModule } from '@angular/core';
 import { UsuarioComponent } from './es/usuario/usuario.component';
 import { AdminComponent } from './es/admin/admin.component';
+import { adminGuard } from './auth/admin.guard';
 import { PasswordResetComponent } from './es/password-reset/password-reset.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/inicio', pathMatch: 'full' },
-  { path: 'inicio', component: InicioComponent },
-  { path: 'admin.es', component: AdminComponent },
+  { path: '', redirectTo: '/language', pathMatch: 'full' },
+  { path: 'language', component: InicioComponent },
+  { path: 'inicio', redirectTo: '/language', pathMatch: 'full' }, // enlaces antiguos
+  { path: 'admin.es', component: AdminComponent, canActivate: [adminGuard] },
   { path: 'home.es', component: EsComponent },
   { path: 'mods.es', component: ModsesComponent },
   { path: 'galeria.es', component: GaleriaesComponent },
@@ -25,7 +27,7 @@ export const routes: Routes = [
   { path: 'esregistro.es', component: EsregistroComponent },
   { path: 'usuario.es', component: UsuarioComponent },
   { path: 'password-reset.es', component: PasswordResetComponent },
-  { path: '**', redirectTo: '/inicio', pathMatch: 'full' },
+  { path: '**', redirectTo: '/language', pathMatch: 'full' },
 ];
 
 @NgModule({

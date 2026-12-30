@@ -1,49 +1,46 @@
-<h1>Admin Panel</h1>
-<p>Bienvenido al panel de administración.</p>
+<app-nav></app-nav>
+
+<header class="banner">
+  <div class="embers" aria-hidden="true"></div>
+  <p class="gow-kicker">{{ 'Sala de mando' | t }}</p>
+  <h1 class="gow-title">{{ 'Panel de administración' | t }}</h1>
+  <div class="omega-divider" aria-hidden="true">Ω</div>
+</header>
+<div class="greek-border" aria-hidden="true"></div>
+
+<main class="panel">
 
 <!-- ✅ NAV TABS -->
 <nav class="admin-nav">
-  <button
-    [class.active]="activeTab === 'images'"
-    (click)="activeTab = 'images'"
-  >
-    Gestión de Imágenes
-  </button>
   <button [class.active]="activeTab === 'users'" (click)="activeTab = 'users'">
-    Gestión de Usuarios
+    {{ 'Gestión de Usuarios' | t }}
   </button>
   <button [class.active]="activeTab === 'mods'" (click)="activeTab = 'mods'">
-    Catálogo de Mods
+    {{ 'Catálogo de Mods' | t }}
   </button>
 </nav>
 
-<!-- ✅ CONTENIDO DE IMÁGENES -->
-<div *ngIf="activeTab === 'images'" class="tab-content">
-  <h2>Subir Imágenes</h2>
-  <app-image-upload></app-image-upload>
-</div>
-
 <!-- ✅ CONTENIDO DEL CRUD DE USUARIOS -->
 <div *ngIf="activeTab === 'users'" class="tab-content">
-  <h2>Usuarios Registrados</h2>
+  <h2>{{ 'Usuarios Registrados' | t }}</h2>
 
   <!-- Agregar usuario -->
   <div class="add-user-form">
-    <input [(ngModel)]="newUser.email" placeholder="Correo" />
+    <input [(ngModel)]="newUser.email" [placeholder]="'Correo' | t" />
     <select [(ngModel)]="newUser.role">
-      <option value="user">User</option>
-      <option value="admin">Admin</option>
+      <option value="user">{{ 'User' | t }}</option>
+      <option value="admin">{{ 'Admin' | t }}</option>
     </select>
-    <button (click)="addUser()">Agregar</button>
+    <button (click)="addUser()">{{ 'Agregar' | t }}</button>
   </div>
 
   <!-- Tabla usuarios -->
   <table>
     <thead>
       <tr>
-        <th>Email</th>
-        <th>Rol</th>
-        <th>Acciones</th>
+        <th>{{ 'Correo' | t }}</th>
+        <th>{{ 'Rol' | t }}</th>
+        <th>{{ 'Acciones' | t }}</th>
       </tr>
     </thead>
     <tbody>
@@ -51,13 +48,13 @@
         <td><input [(ngModel)]="user.email" /></td>
         <td>
           <select [(ngModel)]="user.role">
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
+            <option value="user">{{ 'User' | t }}</option>
+            <option value="admin">{{ 'Admin' | t }}</option>
           </select>
         </td>
         <td>
-          <button (click)="updateUser(user)">Actualizar</button>
-          <button (click)="deleteUser(user.id)">Eliminar</button>
+          <button (click)="updateUser(user)">{{ 'Actualizar' | t }}</button>
+          <button (click)="deleteUser(user.id)">{{ 'Eliminar' | t }}</button>
         </td>
       </tr>
     </tbody>
@@ -69,25 +66,30 @@
   <div class="mods-container">
     <!-- Panel de Mods Maestro -->
     <div class="maestro-panel">
-      <h3><i class="fas fa-gamepad"></i> Mods Principales</h3>
+      <h3><i class="fas fa-gamepad"></i> {{ 'Mods Principales' | t }}</h3>
 
       <!-- Formulario para nuevo mod maestro -->
       <div class="form-section">
-        <h4>Agregar Nuevo Mod</h4>
+        <h4>{{ 'Agregar Nuevo Mod' | t }}</h4>
         <div class="form-group">
           <input
             type="text"
             [(ngModel)]="newModMaestro.nombre"
-            placeholder="Nombre del mod"
+            [placeholder]="'Nombre del mod' | t"
             class="form-input"
           />
+        </div>
+
+        <div class="form-group">
+          <label>{{ 'Imagen:' | t }} <input type="file" accept="image/*" (change)="elegirImagen($event, newModMaestro)" [disabled]="subiendo" /></label>
+          <img *ngIf="newModMaestro.imagen" [src]="newModMaestro.imagen" [alt]="'Vista previa' | t" class="mod-thumbnail" (error)="sinImagen($event)" />
         </div>
 
         <div class="form-group">
           <input
             type="url"
             [(ngModel)]="newModMaestro.imagen"
-            placeholder="URL de la imagen"
+            [placeholder]="'URL de la imagen' | t"
             class="form-input"
           />
         </div>
@@ -95,7 +97,7 @@
         <div class="form-group">
           <textarea
             [(ngModel)]="newModMaestro.descripcion"
-            placeholder="Descripción del mod"
+            [placeholder]="'Descripción del mod' | t"
             class="form-textarea"
           ></textarea>
         </div>
@@ -111,110 +113,114 @@
           <input
             type="url"
             [(ngModel)]="newModMaestro.link"
-            placeholder="Link de descarga (opcional)"
+            [placeholder]="'Link de descarga (opcional)' | t"
             class="form-input"
           />
         </div>
 
-        <button (click)="addModMaestro()" class="btn-primary">
-          <i class="fas fa-plus"></i> Agregar Mod
+        <div class="form-group">
+          <input type="url" [(ngModel)]="newModMaestro.video" [placeholder]="'Link del video de YouTube (opcional)' | t" class="form-input" />
+        </div>
+
+        <button (click)="addModMaestro()" [disabled]="subiendo || !newModMaestro.nombre || !newModMaestro.imagen" class="btn-primary">
+          <i class="fas fa-plus"></i> {{ 'Agregar Mod' | t }}
         </button>
         
         <button (click)="verificarCards()" class="btn-info" style="margin-left: 10px;">
-          <i class="fas fa-search"></i> Verificar Cards
+          <i class="fas fa-search"></i> {{ 'Verificar Cards' | t }}
         </button>
         
         <button (click)="migrarCards()" class="btn-warning" style="margin-left: 10px;">
-          <i class="fas fa-database"></i> Migrar Cards Existentes
+          <i class="fas fa-database"></i> {{ 'Migrar Cards Existentes' | t }}
         </button>
       </div>
 
       <!-- Lista de mods maestro -->
       <div class="mods-list">
         <div *ngFor="let mod of modsMaestro" class="mod-item">
-          <div class="mod-info">
-            <img [src]="mod.imagen" [alt]="mod.nombre" class="mod-thumbnail" />
-            <div class="mod-details">
-              <input [(ngModel)]="mod.nombre" class="inline-edit" />
-              <textarea
-                [(ngModel)]="mod.descripcion"
-                class="inline-edit-textarea"
-              ></textarea>
-              <select [(ngModel)]="mod.juego" class="inline-select">
-                <option value="gow1">God of War I</option>
-                <option value="gow2">God of War II</option>
-              </select>
-              <input
-                [(ngModel)]="mod.imagen"
-                placeholder="URL imagen"
-                class="inline-edit"
-              />
-              <input
-                [(ngModel)]="mod.link"
-                placeholder="Link descarga"
-                class="inline-edit"
-              />
-            </div>
-          </div>
-
+          <img [src]="mod.imagen" [alt]="mod.nombre" class="mod-thumbnail" (error)="sinImagen($event)" />
+          <h4>{{ mod.nombre }}</h4>
+          <small>{{ mod.juego === 'gow2' ? 'God of War II' : 'God of War I' }}</small>
           <div class="mod-actions">
-            <button (click)="updateModMaestro(mod)" class="btn-update">
-              <i class="fas fa-save"></i>
-            </button>
-            <button (click)="loadModDetalles(mod.id!)" class="btn-info">
-              <i class="fas fa-list"></i> Detalles
-            </button>
-            <button (click)="deleteModMaestro(mod.id)" class="btn-delete">
-              <i class="fas fa-trash"></i>
-            </button>
+            <button (click)="editarMod(mod)" class="btn-update"><i class="fas fa-pen"></i> {{ 'Editar' | t }}</button>
+            <button (click)="deleteModMaestro(mod.id)" class="btn-delete" [attr.aria-label]="'Eliminar' | t"><i class="fas fa-trash"></i></button>
           </div>
         </div>
       </div>
     </div>
 
+  </div>
+</div>
+<p class="aviso-subida" role="status" *ngIf="subiendo || avisoSubida || errorSubida" [class.error]="errorSubida">
+  {{ (subiendo ? 'Subiendo imagen...' : errorSubida || avisoSubida) | t }}
+</p>
+<div class="editor" *ngIf="editando" role="dialog" aria-modal="true">
+  <div class="editor-caja">
+    <header class="editor-titulo">
+      <h3>{{ 'Editar mod' | t }}: {{ editando.nombre }}</h3>
+      <button type="button" (click)="editando = null" [attr.aria-label]="'Cerrar' | t">✕</button>
+    </header>
+    <div class="editor-columnas">
+    <form class="editor-datos" (ngSubmit)="guardarMod()">
+    <img [src]="editando.imagen" [alt]="editando.nombre" class="mod-thumbnail" (error)="sinImagen($event)" />
+    <label>{{ 'Cambiar imagen:' | t }} <input type="file" accept="image/*" (change)="elegirImagen($event, editando)" [disabled]="subiendo" /></label>
+    <label>{{ 'Nombre del mod' | t }}<input name="nombre" [(ngModel)]="editando.nombre" required /></label>
+    <label>{{ 'Descripción del mod' | t }}<textarea name="descripcion" [(ngModel)]="editando.descripcion"></textarea></label>
+    <label>{{ 'Juego' | t }}<select name="juego" [(ngModel)]="editando.juego">
+      <option value="gow1">God of War I</option>
+      <option value="gow2">God of War II</option>
+    </select></label>
+    <label>{{ 'Link descarga' | t }}<input type="url" name="link" [(ngModel)]="editando.link" /></label>
+    <label>{{ 'Link del video de YouTube (opcional)' | t }}<input type="url" name="video" [(ngModel)]="editando.video" /></label>
+    <label>{{ 'URL de la imagen' | t }}<input name="imagen" [(ngModel)]="editando.imagen" /></label>
+    <div class="editor-botones">
+      <button type="button" (click)="editando = null">{{ 'Cancelar' | t }}</button>
+      <button type="submit" class="btn-primary" [disabled]="subiendo || !editando.nombre">{{ 'Guardar cambios' | t }}</button>
+    </div>
+    </form>
     <!-- Panel de Detalles del Mod -->
-    <div class="detalle-panel" *ngIf="selectedModMaestroId">
-      <h3><i class="fas fa-cogs"></i> Detalles del Mod</h3>
+    <section class="detalle-panel">
+      <h3><i class="fas fa-cogs"></i> {{ 'Detalles del Mod' | t }}</h3>
 
       <!-- Formulario para nuevo detalle -->
       <div class="form-section">
-        <h4>Agregar Nueva Versión</h4>
+        <h4>{{ 'Agregar Nueva Versión' | t }}</h4>
         <div class="form-row">
           <input
             type="text"
             [(ngModel)]="newModDetalle.version"
-            placeholder="Versión (ej: 1.0.0)"
+            [placeholder]="'Versión (ej: 1.0.0)' | t"
             class="form-input"
           />
           <input
             type="text"
             [(ngModel)]="newModDetalle.tamano"
-            placeholder="Tamaño (ej: 150MB)"
+            [placeholder]="'Tamaño (ej: 150MB)' | t"
             class="form-input"
           />
         </div>
 
         <textarea
           [(ngModel)]="newModDetalle.changelog"
-          placeholder="Changelog / Cambios en esta versión"
+          [placeholder]="'Changelog / Cambios en esta versión' | t"
           class="form-textarea"
         ></textarea>
 
         <input
           type="text"
-          placeholder="Archivos (separados por comas)"
+          [placeholder]="'Archivos (separados por comas)' | t"
           (input)="updateArchivos($event)"
           class="form-input"
         />
 
         <textarea
           [(ngModel)]="newModDetalle.requisitos"
-          placeholder="Requisitos del sistema"
+          [placeholder]="'Requisitos del sistema' | t"
           class="form-textarea"
         ></textarea>
 
-        <button (click)="addModDetalle()" class="btn-primary">
-          <i class="fas fa-plus"></i> Agregar Versión
+        <button type="button" (click)="addModDetalle()" class="btn-primary">
+          <i class="fas fa-plus"></i> {{ 'Agregar Versión' | t }}
         </button>
       </div>
 
@@ -225,23 +231,23 @@
             <span class="version-badge">v{{ detalle.version }}</span>
             <span class="size-info">{{ detalle.tamano }}</span>
             <span class="date-info">{{
-              detalle.fechaLanzamiento | date: "dd/MM/yyyy"
+              fecha(detalle.fechaLanzamiento) | date: "dd/MM/yyyy"
             }}</span>
           </div>
 
           <div class="detalle-content">
             <div class="form-group">
-              <label>Versión:</label>
+              <label>{{ 'Versión:' | t }}</label>
               <input [(ngModel)]="detalle.version" class="inline-edit" />
             </div>
 
             <div class="form-group">
-              <label>Tamaño:</label>
+              <label>{{ 'Tamaño:' | t }}</label>
               <input [(ngModel)]="detalle.tamano" class="inline-edit" />
             </div>
 
             <div class="form-group">
-              <label>Changelog:</label>
+              <label>{{ 'Changelog:' | t }}</label>
               <textarea
                 [(ngModel)]="detalle.changelog"
                 class="inline-edit-textarea"
@@ -249,7 +255,7 @@
             </div>
 
             <div class="form-group">
-              <label>Archivos:</label>
+              <label>{{ 'Archivos:' | t }}</label>
               <input
                 [value]="detalle.archivos ? detalle.archivos.join(', ') : ''"
                 (input)="updateArchivos($event, detalle)"
@@ -258,7 +264,7 @@
             </div>
 
             <div class="form-group">
-              <label>Requisitos:</label>
+              <label>{{ 'Requisitos:' | t }}</label>
               <textarea
                 [(ngModel)]="detalle.requisitos"
                 class="inline-edit-textarea"
@@ -267,15 +273,21 @@
           </div>
 
           <div class="detalle-actions">
-            <button (click)="updateModDetalle(detalle)" class="btn-update">
+            <button type="button" (click)="updateModDetalle(detalle)" class="btn-update">
               <i class="fas fa-save"></i>
             </button>
-            <button (click)="deleteModDetalle(detalle.id)" class="btn-delete">
+            <button type="button" (click)="deleteModDetalle(detalle.id)" class="btn-delete">
               <i class="fas fa-trash"></i>
             </button>
           </div>
         </div>
       </div>
+    </section>
     </div>
   </div>
 </div>
+
+<app-recorte *ngIf="porRecortar" [archivo]="porRecortar.archivo" (cancelar)="porRecortar = null"
+  (recortada)="subirImagen($event, porRecortar.mod)"></app-recorte>
+</main>
+<app-footer></app-footer>

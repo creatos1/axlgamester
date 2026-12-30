@@ -1,93 +1,67 @@
-<section class="mods-container">
-  <app-nav></app-nav>
+<app-nav></app-nav>
 
-  <div class="mods">God of War MODS</div>
-  <img class="background-gif" src="../../../assets/img/z2.gif" alt="Background" />
+<section class="mods-page">
+  <header class="banner">
+    <div class="embers" aria-hidden="true"></div>
+    <p class="gow-kicker">{{ 'El arsenal de Axl Gamester' | t }}</p>
+    <h1 class="gow-title">{{ 'God of War Mods' | t }}</h1>
+    <div class="omega-divider" aria-hidden="true">Ω</div>
+  </header>
+  <div class="greek-border" aria-hidden="true"></div>
 
-  <div *ngIf="loading" class="loading-container" style="color: white; text-align:center; margin-top: 50px;">
-    <p>Cargando mods...</p>
+  <div class="toolbar">
+    <div class="filtros" role="group" aria-label="Filtrar por juego">
+      <button type="button" *ngFor="let f of filtros" class="gow-btn" [class.gow-btn--stone]="filtro !== f.id" [attr.aria-pressed]="filtro === f.id" (click)="filtro = f.id">{{ f.nombre | t }}</button>
+    </div>
+    <input type="search" class="buscador" [placeholder]="'Buscar un mod...' | t" aria-label="Buscar un mod" (input)="busqueda = $any($event.target).value">
   </div>
 
-  <div *ngIf="!loading && allItems.length === 0" class="no-mods">
-    <p>No hay mods disponibles</p>
-    <p>Esto puede significar que:</p>
-    <ul>
-      <li>No se han migrado los datos de 'cards' a 'modsMaestro'</li>
-      <li>Los mods están marcados como inactivos</li>
-      <li>Hay un problema de conexión con Firestore</li>
-    </ul>
-    <button (click)="migrarDatos()" class="btn btn-warning">🔄 Fusionar datos desde cards</button>
-    <button (click)="limpiarDatosPrueba()" class="btn btn-info" style="margin-left: 10px;">🧹 Revisar datos de prueba</button>
-  </div>
+  <p *ngIf="loading" class="estado">{{ 'Invocando mods...' | t }}</p>
+  <p *ngIf="!loading && visibles.length === 0" class="estado">{{ 'No se encontraron mods.' | t }}</p>
 
-  <div *ngIf="!loading && allItems.length > 0" class="stats-info">
-    <!-- Estadísticas si quieres -->
-  </div>
-
-  <div *ngIf="!loading && allItems.length > 0" class="mods-grid">
-    <div *ngFor="let item of allItems; trackBy: trackByItemId" class="mod-card card">
-      <div 
-        class="item-type-badge"
-        [ngClass]="{'mod-badge': item.type === 'mod', 'card-badge': item.type === 'card'}">
-        {{item.type === 'mod' ? 'MOD' : 'CARD'}}
-      </div>
-
-      <img 
-        class="card-img-top"
-        [src]="item.img || '../../../assets/img/ico.webp'" 
-        [alt]="item.title || 'mod image'"
-        loading="lazy"
-        decoding="async"
-      />
-
-      <div class="card-body">
-        <h5 class="card-title">{{item.title || 'Sin nombre'}}</h5>
-        <p class="card-description">{{item.description || 'Sin descripción'}}</p>
-        <div class="card-actions">
-          <button (click)="openDonateModal(item)" class="btn btn-download">
-            <i class="fas fa-download"></i> Descargar
-          </button>
-          <button (click)="showItemDetails(item)" class="btn btn-info">
-            <i class="fas fa-info-circle"></i> Detalles
-          </button>
+  <div *ngIf="!loading" class="mods-grid">
+    <article *ngFor="let item of visibles; trackBy: trackByItemId" class="mod-card gow-frame">
+      <span class="juego" *ngIf="item.juego">{{ item.juego === 'gow2' ? 'GOW II' : 'GOW I' }}</span>
+      <img [src]="item.img || 'assets/img/ico.webp'" (error)="usarRespaldo($event)" [alt]="item.title || 'mod'" loading="lazy" decoding="async">
+      <div class="mod-body">
+        <h2>{{ item.title || ('Sin nombre' | t) }}</h2>
+        <p>{{ (item.description | t) || ('Sin descripción' | t) }}</p>
+        <div class="acciones">
+          <button type="button" (click)="openDonateModal(item)" class="gow-btn"><i class="fas fa-download" aria-hidden="true"></i> {{ 'Descargar' | t }}</button>
+          <button type="button" (click)="showItemDetails(item)" class="gow-btn gow-btn--stone">{{ 'Detalles' | t }}</button>
         </div>
       </div>
-    </div>
+    </article>
   </div>
 
   <!-- Modal detalles -->
-  <<!-- Modal detalles -->
+  <!-- Modal detalles -->
 <div class="modal" *ngIf="selectedMod" (click)="closeModal()">
   <div class="modal-content" (click)="$event.stopPropagation()">
-    <span class="close" (click)="closeModal()">&times;</span>
-    <h2>{{selectedMod.title || 'Sin nombre'}}</h2>
+    <button type="button" class="close" (click)="closeModal()" aria-label="Cerrar detalles">&times;</button>
+    <h2>{{selectedMod.title || ('Sin nombre' | t)}}</h2>
     <img 
       class="modal-img"
+      (error)="usarRespaldo($event)"
       [src]="selectedMod.img || '../../../assets/img/ico.webp'" 
       [alt]="selectedMod.title || 'mod image'"
       loading="lazy"
       decoding="async"
     />
-    <p>{{selectedMod.description || 'Sin descripción'}}</p>
+    <p>{{(selectedMod.description | t) || ('Sin descripción' | t)}}</p>
 
     <div *ngIf="selectedMod.detalles?.length > 0">
-      <h3>Versiones disponibles:</h3>
+      <h3>{{ 'Versiones disponibles:' | t }}</h3>
       <div *ngFor="let detalle of selectedMod.detalles" class="detalle-item">
-        <h4>Versión {{detalle.version}}</h4>
+        <h4>{{ 'Versión' | t }} {{detalle.version}}</h4>
         <p>{{detalle.changelog}}</p>
-        <small>Fecha: {{convertTimestampToDate(detalle.fechaLanzamiento) | date:'dd/MM/yyyy'}}</small>
+        <small>{{ 'Fecha:' | t }} {{convertTimestampToDate(detalle.fechaLanzamiento) | date:'dd/MM/yyyy'}}</small>
       </div>
     </div>
 
-    <!-- Video YouTube arriba del botón descargar -->
-    <div class="video-container" style="margin: 20px 0; text-align:center;">
-      <iframe width="100%" height="250" 
-        src="https://www.youtube.com/embed/nSwYCT1EnYM" 
-        title="Tutorial de instalación"
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-      </iframe>
+    <div class="video-container" *ngIf="selectedMod.video" style="margin: 20px 0; text-align:center;">
+      <iframe width="100%" height="250" [src]="selectedMod.video | safeUrl" [title]="selectedMod.title"
+        frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </div>
 
     <div class="modal-actions" style="text-align:center; margin-top: 20px;">
@@ -96,7 +70,7 @@
         (click)="openDonateModal(selectedMod)"
         class="btn btn-primary btn-download"
       >
-        <i class="fas fa-download"></i> Descargar
+        <i class="fas fa-download"></i> {{ 'Descargar' | t }}
       </button>
     </div>
   </div>
@@ -106,8 +80,8 @@
   <!-- Modal DONACION -->
   <div class="modal" *ngIf="showDonateModal" (click)="closeDonateModal()">
     <div class="modal-content" (click)="$event.stopPropagation()" style="max-width: 400px; text-align:center;">
-      <span class="close" (click)="closeDonateModal()">&times;</span>
-      <h2 class="donate-title">¿Quieres hacer una pequeña donación?</h2>
+    <button type="button" class="close" (click)="closeDonateModal()" aria-label="Cerrar diálogo">&times;</button>
+      <h2 class="donate-title">{{ '¿Quieres hacer una pequeña donación?' | t }}</h2>
       <div style="margin: 20px 0;">
         <img 
           src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Paypal_2014_logo.png" 
@@ -116,11 +90,11 @@
         />
       </div>
       <div style="display: flex; justify-content: center; gap: 20px;">
-        <button class="btn btn-donate-yes" (click)="donate()">Sí</button>
-        <button class="btn btn-donate-no" (click)="download()">No</button>
+        <button class="btn btn-donate-yes" (click)="donate()">{{ 'Sí' | t }}</button>
+        <button class="btn btn-donate-no" (click)="download()">{{ 'No' | t }}</button>
       </div>
     </div>
   </div>
 
-  <app-footer></app-footer>
 </section>
+<app-footer></app-footer>

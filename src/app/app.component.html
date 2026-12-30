@@ -1,1 +1,14 @@
 <router-outlet></router-outlet>
+
+<!-- El reproductor vive en la raíz para que la música no se corte al cambiar de página. -->
+<audio #musica loop preload="none" (play)="sonando = true" (pause)="sonando = false"></audio>
+<button #botonAudio type="button" class="audio-button" (click)="alternarAudio()" [attr.aria-label]="sonando ? 'Silenciar música' : 'Reproducir música'" [attr.aria-pressed]="sonando">
+  <img [src]="sonando ? 'assets/img/sound.webp' : 'assets/img/nosound.webp'" alt="" aria-hidden="true">
+</button>
+
+<div class="idioma" *ngIf="!enPortada">
+  <ul class="idioma-menu" *ngIf="menuIdioma">
+    <li *ngFor="let i of idiomas"><button type="button" [class.activo]="idioma.idioma() === i.id" [attr.lang]="i.id" (click)="elegirIdioma(i.id)">{{ i.nombre }}</button></li>
+  </ul>
+  <button type="button" class="idioma-boton" (click)="menuIdioma = !menuIdioma" [attr.aria-expanded]="menuIdioma" aria-label="Language / Idioma"><i class="fas fa-globe" aria-hidden="true"></i></button>
+</div>

@@ -17,10 +17,9 @@ interface FormSignUp {
 @Component({
   selector: 'app-esregistro',
   templateUrl: './esregistro.component.html',
-  styleUrls: ['./esregistro.component.css'],
+  styleUrls: ['../auth-form.scss'],
 })
 export class EsregistroComponent {
-  isVertical: boolean = false;
   mostrarTerminos: boolean = false;
 mostrarAviso: boolean = false;
 
@@ -75,9 +74,10 @@ mostrarAviso: boolean = false;
       return;
     }
 
-    // Sanitizar los datos antes de enviarlos
+    // La contraseña se envía tal cual: escaparla cambiaría "&" por "&amp;"
+    // y el usuario no podría iniciar sesión con lo que escribió.
     const email = this.securityService.sanitizeInput(this.form.get('email')?.value as string);
-    const password = this.securityService.sanitizeInput(this.form.get('password')?.value as string);
+    const password = this.form.get('password')?.value as string;
 
     if (email && password) {
       this.isLoading = true;
@@ -101,9 +101,5 @@ mostrarAviso: boolean = false;
           }
         });
     }
-  }
-
-  toggleVertical() {
-    this.isVertical = !this.isVertical;
-  }
+  }
 }

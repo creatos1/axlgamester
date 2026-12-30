@@ -1,62 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio</title>
-    <!-- Enlaces para importar la fuente Bebas Neue desde Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-</head>
-<body>
+<!-- La portada mantiene la misma disposición en todos los idiomas, también en árabe. -->
+<main class="background" dir="ltr" aria-labelledby="welcome-title">
+  <video #fondo class="background-gif" autoplay loop playsinline [muted]="true" poster="assets/lite/portada.webp" aria-hidden="true">
+    <source src="assets/lite/portada.mp4" type="video/mp4">
+  </video>
+  <div id="particles-js" aria-hidden="true"></div>
 
-    <!-- Fondo de la página -->
-    <div class="background">
-        
+  <section class="content">
+    <p class="centered-text" id="welcome-title">I’m the Fucking</p>
+    <img src="assets/img/GOW LOGO.png" alt="God of War" class="logo-image">
 
-        <img src="assets/img/home.gif" alt="Background" class="background-gif">
-        <div id="particles-js"></div> <!-- Contenedor de partículas -->
-        <div class="content">
-            <div class="centered-text">
-                <a style="font-size: 6vw;">I'm the Fucking</a>
-                
-            </div>
-            
-            <img src="assets/img/GOW LOGO.png" alt="GOW Logo" class="logo-image">
-            <!-- Imagen PNG por encima del GIF -->
-    
-            <p></p>
-            <!-- Selector de idioma -->
-            <select name="language" id="language" class="language-selector" (change)="saveLanguage($event)">
-                <option value="none">Select Language</option>
-                <option value="es">Español</option>
-                <option value="en">English</option>
-            </select><br><br>
-            
-            <!-- Botón de entrar -->
-            <button id="enterButton" class="enter-button" (click)="checkLanguage()">Entry</button>
-            <a href="https://www.youtube.com/channel/UCU6JmBJ7J8WeuwBOrJmeMKA">
+    <div [attr.lang]="idioma || 'en'">
+      <label class="visually-hidden" for="language">{{ textos.elegir }}</label>
+      <select id="language" class="language-selector" (change)="saveLanguage($event)">
+        <option value="" [selected]="!idioma" disabled>{{ textos.elegir }}</option>
+        <option *ngFor="let i of idiomas" [value]="i.id" [selected]="idioma === i.id">{{ i.nombre }}</option>
+      </select>
 
-
-                <img src="assets/img/22222.png" alt="Image" class="footer-image">
-            </a>
-        </div>
-        
-        <!-- Footer -->
-        <footer>
-
-
-            <div>
-                <p class="centered-textt">Axl Gamester</p>
-            </div>
-            
-
-
-                    
-        </footer>
-        
+      <button type="button" class="enter-button" [disabled]="!idioma" (click)="entrar()">{{ textos.entrar }}</button>
     </div>
 
-</body>
-</html>
+    <a href="https://www.youtube.com/@GamesterAxl" target="_blank" rel="noopener noreferrer" aria-label="Axl Gamester - YouTube">
+      <img src="assets/lite/logo1.webp" alt="Axl Gamester" class="footer-image">
+    </a>
+  </section>
+
+  <footer><p class="centered-textt">Axl Gamester</p></footer>
+</main>

@@ -1,12 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
 import { UserService } from '../../auth/user.service';
 import {
   Firestore,
   collection,
-  query,
-  where,
   getDocs,
   addDoc,
   updateDoc,
@@ -14,8 +12,8 @@ import {
   doc,
   CollectionReference,
 } from '@angular/fire/firestore';
-import { Subscription } from 'rxjs';
 
+import { ImageStorageService } from '../../services/image-storage.service';
 import { ModMaestroService } from '../../services/mod-maestro.service';
 import { MigrationService } from '../../services/migration.service';
 import { ModMaestro, ModDetalle } from '../../models/mod.model';
@@ -27,15 +25,18 @@ interface User {
   createdAt: any;
 }
 
+import { LanguageService } from '../../services/languageservice';
+
 @Component({
   selector: 'app-admin',
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.scss'],
 })
-export class AdminComponent implements OnInit, OnDestroy {
-  isAdmin: boolean = false;
-
-  activeTab: 'images' | 'users' | 'mods' = 'images';
+export class AdminComponent implements OnInit {
+  private readonly idiomas = inject(LanguageService);
+  activeTab: 'users' | 'mods' = 'mods';
+  subiendo = false;
+  errorSubida = '';
 
   users: User[] = [];
   newUser: Partial<User> = { email: '', role: 'user' };
@@ -48,6 +49,7 @@ export class AdminComponent implements OnInit, OnDestroy {
     descripcion: '',
     juego: 'gow1',
     link: '',
+    video: '',
     activo: true
   };
 
@@ -62,50 +64,19 @@ export class AdminComponent implements OnInit, OnDestroy {
     activo: true
   };
 
-  private userSubscription?: Subscription;
-  private currentUserEmail: string | null = null;
-
   constructor(
     private authService: AuthService,
     private userService: UserService,
     private router: Router,
     private firestore: Firestore,
     private modMaestroService: ModMaestroService,
-    private migrationService: MigrationService
+    private migrationService: MigrationService,
+    private imagenes: ImageStorageService
   ) {}
 
-  ngOnInit() {
-    this.userSubscription = this.authService.currentUser$.subscribe(async (user) => {
-      if (!user) {
-        this.router.navigate(['/']);
-        return;
-      }
-
-      this.currentUserEmail = user.email;
-
-      // Verificamos el rol admin en Firestore
-      const isAdmin = await this.checkIfAdmin(this.currentUserEmail!);
-
-      if (!isAdmin) {
-        this.router.navigate(['/']); // Si no es admin, redirige a /
-      } else {
-        this.isAdmin = true;
-        await this.loadUsers();
-        await this.loadModsMaestro();
-      }
-    });
-  }
-
-  ngOnDestroy() {
-    this.userSubscription?.unsubscribe();
-  }
-
-  // Función para checar si el usuario tiene rol admin
-  async checkIfAdmin(email: string): Promise<boolean> {
-    const usersRef = collection(this.firestore, 'users') as CollectionReference<User>;
-    const q = query(usersRef, where('email', '==', email), where('role', '==', 'admin'));
-    const querySnapshot = await getDocs(q);
-    return !querySnapshot.empty;
+  // El acceso ya lo controla adminGuard en la ruta.
+  async ngOnInit() {
+    await Promise.all([this.loadUsers(), this.loadModsMaestro()]);
   }
 
   // Cargar todos los usuarios para el CRUD
@@ -158,7 +129,7 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   // Eliminar usuario
   async deleteUser(userId: string | undefined) {
-    if (!userId) return;
+    if (!userId || !confirm(this.idiomas.t('¿Eliminar este usuario?'))) return;
 
     try {
       const userDoc = doc(this.firestore, `users/${userId}`);
@@ -195,6 +166,7 @@ export class AdminComponent implements OnInit, OnDestroy {
         descripcion: '',
         juego: 'gow1',
         link: '',
+        video: '',
         activo: true
       };
       this.loadModsMaestro();
@@ -203,19 +175,45 @@ export class AdminComponent implements OnInit, OnDestroy {
     }
   }
 
-  async updateModMaestro(mod: ModMaestro) {
-    if (!mod.id) return;
+  /** Firestore devuelve Timestamp y la plantilla necesita una fecha normal. */
+  fecha(valor: any): Date | null {
+    return valor?.toDate?.() ?? valor ?? null;
+  }
 
+  /** Copia del mod abierto en el editor: cancelar no altera nada. */
+  editando: ModMaestro | null = null;
+
+  editarMod(mod: ModMaestro) {
+    this.avisoSubida = this.errorSubida = '';
+    this.editando = { ...mod };
+    this.modDetalles = [];
+    this.loadModDetalles(mod.id!);
+  }
+
+  async guardarMod() {
+    const mod = this.editando;
+    if (!mod?.id) return;
+    this.avisoSubida = this.errorSubida = '';
     try {
-      await this.modMaestroService.actualizarModMaestro(mod.id, mod);
-      this.loadModsMaestro();
+      await this.modMaestroService.actualizarModMaestro(mod.id, {
+        nombre: mod.nombre,
+        imagen: mod.imagen,
+        descripcion: mod.descripcion ?? '',
+        juego: mod.juego,
+        link: mod.link ?? '',
+        video: mod.video ?? ''
+      });
+      this.editando = null;
+      this.avisoSubida = 'Cambios guardados.';
+      await this.loadModsMaestro();
     } catch (error) {
       console.error('Error actualizando mod maestro:', error);
+      this.errorSubida = error instanceof Error ? error.message : 'No se pudieron guardar los cambios.';
     }
   }
 
   async deleteModMaestro(modId: string | undefined) {
-    if (!modId) return;
+    if (!modId || !confirm(this.idiomas.t('¿Eliminar este mod y sus versiones?'))) return;
 
     try {
       await this.modMaestroService.eliminarModMaestro(modId);
@@ -262,6 +260,7 @@ export class AdminComponent implements OnInit, OnDestroy {
       this.loadModDetalles(this.selectedModMaestroId);
     } catch (error) {
       console.error('Error agregando detalle del mod:', error);
+      this.errorSubida = error instanceof Error ? error.message : 'No se pudieron guardar los cambios.';
     }
   }
 
@@ -275,11 +274,12 @@ export class AdminComponent implements OnInit, OnDestroy {
       }
     } catch (error) {
       console.error('Error actualizando detalle del mod:', error);
+      this.errorSubida = error instanceof Error ? error.message : 'No se pudieron guardar los cambios.';
     }
   }
 
   async deleteModDetalle(detalleId: string | undefined) {
-    if (!detalleId) return;
+    if (!detalleId || !confirm(this.idiomas.t('¿Eliminar esta versión?'))) return;
 
     try {
       await this.modMaestroService.eliminarModDetalle(detalleId);
@@ -288,7 +288,43 @@ export class AdminComponent implements OnInit, OnDestroy {
       }
     } catch (error) {
       console.error('Error eliminando detalle del mod:', error);
+      this.errorSubida = error instanceof Error ? error.message : 'No se pudieron guardar los cambios.';
     }
+  }
+
+  // Sube la imagen elegida y pone su URL en el mod (nuevo o existente).
+  avisoSubida = '';
+
+  /** Foto elegida, a la espera de que se ajuste el recorte. */
+  porRecortar: { archivo: File; mod: Partial<ModMaestro> } | null = null;
+
+  elegirImagen(event: Event, mod: Partial<ModMaestro>) {
+    const input = event.target as HTMLInputElement;
+    const archivo = input.files?.[0];
+    input.value = ''; // permite volver a elegir la misma foto
+    if (archivo) this.porRecortar = { archivo, mod };
+  }
+
+  async subirImagen(archivo: File, mod: Partial<ModMaestro>) {
+    this.porRecortar = null;
+
+    this.subiendo = true;
+    this.errorSubida = '';
+    this.avisoSubida = '';
+    try {
+      mod.imagen = await this.imagenes.subirImagen(archivo);
+      this.avisoSubida = mod.id ? 'Imagen subida. Pulsa «Guardar cambios».' : 'Imagen subida. Pulsa «Agregar Mod» para guardarla.';
+    } catch (error) {
+      this.errorSubida = error instanceof Error ? error.message : 'No se pudo subir la imagen.';
+    } finally {
+      this.subiendo = false;
+    }
+  }
+
+  // Imagen rota (p. ej. las antiguas de Firebase Storage): se muestra un retrato.
+  sinImagen(event: Event) {
+    const img = event.target as HTMLImageElement;
+    if (!img.src.endsWith("ico.webp")) img.src = "assets/img/ico.webp";
   }
 
   // Método para manejar archivos como string separado por comas
@@ -306,22 +342,22 @@ export class AdminComponent implements OnInit, OnDestroy {
   async verificarCards() {
     try {
       await this.migrationService.verificarDatosCards();
-      alert('Verificación completada. Revisa la consola para ver los datos.');
+      alert(this.idiomas.t('Verificación completada. Revisa la consola para ver los datos.'));
     } catch (error) {
       console.error('Error en la verificación:', error);
-      alert('Error durante la verificación');
+      alert(this.idiomas.t('Error durante la verificación'));
     }
   }
 
   async migrarCards() {
-    if (confirm('¿Estás seguro de que quieres migrar los datos de cards a mods maestro? Esta acción no se puede deshacer.')) {
+    if (confirm(this.idiomas.t('¿Estás seguro de que quieres migrar los datos de cards a mods maestro? Esta acción no se puede deshacer.'))) {
       try {
         await this.migrationService.migrarCardsAModsMaestro();
-        alert('Migración completada exitosamente');
+        alert(this.idiomas.t('Migración completada exitosamente'));
         this.loadModsMaestro();
       } catch (error) {
         console.error('Error en la migración:', error);
-        alert('Error durante la migración');
+        alert(this.idiomas.t('Error durante la migración'));
       }
     }
   }
@@ -330,7 +366,7 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.authService.logout()
       .then(() => {
         this.userService.clearUser();
-        this.router.navigate(['/home']);
+        this.router.navigate(['/home.es']);
       })
       .catch(error => {
         console.error('Error al cerrar sesión:', error);

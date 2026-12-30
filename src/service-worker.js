@@ -1,11 +1,10 @@
 
-const CACHE_NAME = 'gamester-v2';
+const CACHE_NAME = 'gamester-v5';
 const urlsToCache = [
-  '/',
-  '/assets/img/22222.webp',
+  '/assets/lite/logo1.webp',
   '/assets/img/nosound.webp',
   '/assets/img/sound.webp',
-  '/assets/img/lol.webp'
+  '/assets/img/LOL.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -18,6 +17,10 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  // Solo se guardan archivos estáticos. La página y /api siempre se piden a la red,
+  // para no mostrar una versión vieja ni reutilizar permisos.
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith('/assets/')) return;
   event.respondWith(
     caches.match(event.request)
       .then((response) => {

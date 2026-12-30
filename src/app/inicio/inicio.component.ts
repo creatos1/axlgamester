@@ -1,18 +1,37 @@
-import { Component, OnInit } from '@angular/core';
-import { LanguageService } from '../../app/services/languageservice'; // Ajusta la ruta al servicio
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { IDIOMAS, LanguageService } from '../services/languageservice';
 import { Router } from '@angular/router';
 declare var particlesJS: any; // Declaración de la función particlesJS
+
+// Idiomas según de dónde llegan las visitas: Latinoamérica y España, Brasil, EE. UU. e Irak.
+const TEXTOS: Record<string, { elegir: string; entrar: string }> = {
+  '': { elegir: 'Language', entrar: 'Enter' },
+  es: { elegir: 'Elige tu idioma', entrar: 'Entrar' },
+  en: { elegir: 'Choose your language', entrar: 'Enter' },
+  pt: { elegir: 'Escolha seu idioma', entrar: 'Entrar' },
+  ar: { elegir: 'اختر لغتك', entrar: 'ادخل' }
+};
 
 @Component({
   selector: 'app-inicio',
   templateUrl: './inicio.component.html',
   styleUrls: ['./inicio.component.css']
 })
-export class InicioComponent implements OnInit {
+export class InicioComponent implements OnInit, AfterViewInit {
+  @ViewChild('fondo') private fondo?: ElementRef<HTMLVideoElement>;
+  readonly idiomas = IDIOMAS;
+  // Vacío hasta que el visitante elige.
+  idioma = localStorage.getItem('selectedLanguage') ?? '';
+  get textos() { return TEXTOS[this.idioma] ?? TEXTOS['']; }
+
   constructor(private languageService: LanguageService, private router: Router) {}
 
   ngOnInit():void {
-    this.reproducirAudio();
+    // En móvil se omiten las partículas para que cargue y se mueva con fluidez.
+    const ligero = matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches;
+    if (ligero || typeof particlesJS !== 'function') {
+      return;
+    }
     particlesJS('particles-js', {
       "particles": {
         "number": {
@@ -116,33 +135,16 @@ export class InicioComponent implements OnInit {
     });
   }
 
+  ngAfterViewInit(): void {
+    this.fondo?.nativeElement.play().catch(() => undefined);
+  }
+
   saveLanguage(event: Event) {
-    const selectedLanguage = (event.target as HTMLSelectElement)?.value;
-    if (selectedLanguage) {
-      this.languageService.setLanguage(selectedLanguage);
-    }
+    this.idioma = (event.target as HTMLSelectElement).value;
+    this.languageService.setLanguage(this.idioma);
   }
 
-  checkLanguage() {
-    const selectedLanguage = this.languageService.getSelectedLanguage();
-    if (selectedLanguage === 'es') {
-      window.location.href = '/home.es';
-    } else if (selectedLanguage === 'en') {
-      alert('Coming soon!');
-    } else {
-      alert('Select a language first!');
-    }
+  entrar() {
+    if (this.idioma) this.router.navigate(['/home.es']);
   }
-  reproducirAudio() {
-    const audio = new Audio('../../assets/sound/soundmenu.mp3'); // Ruta al archivo de audio
-    audio.play()
-      .then(() => {
-        console.log('Audio reproduciéndose...');
-      })
-      .catch(error => {
-        console.log('Error al reproducir el audio:', error);
-      });
-  }
-
-
 }

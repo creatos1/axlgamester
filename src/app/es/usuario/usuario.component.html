@@ -1,22 +1,16 @@
-<section>
-  <app-nav></app-nav>
-  <div class="usuario-container">
-    <h1>Perfil de Usuario</h1>
-  </div>
-  <div class="usuario-dropdown">
-    <img src="../../assets/img/5.gif" alt="Usuario" class="usuario-icon" />
-    <p>Usuario: "{{ email }}"</p>
-    <!-- Botón para acceder al panel de admin (solo si es admin) -->
-        <button *ngIf="isAdmin" class="admin-button" (click)="goToAdmin()">
-          <i class="fas fa-cog"></i>
-          Acceder al panel de admin
-        </button>
+<app-nav></app-nav>
 
-        <button class="logout-button" (click)="logout()">
-          <i class="fas fa-sign-out-alt"></i>
-          Cerrar Sesión
-        </button>
-    <button (click)="deleteOwnAccount()" class="btn-delete">Eliminar mi cuenta</button>
+<main class="perfil">
+  <p class="gow-kicker">{{ 'Tu cuenta' | t }}</p>
+  <h1 class="gow-title">{{ 'Perfil de guerrero' | t }}</h1>
+  <div class="omega-divider" aria-hidden="true">Ω</div>
+
+  <div class="tarjeta gow-frame">
+    <img src="assets/lite/avatar.webp" alt="" class="avatar">
+    <p class="correo">{{ email }}</p>
+    <button type="button" *ngIf="admin$ | async" class="gow-btn" (click)="goToAdmin()"><i class="fas fa-shield-halved" aria-hidden="true"></i> {{ 'Panel de admin' | t }}</button>
+    <button type="button" class="gow-btn gow-btn--stone" (click)="logout()">{{ 'Cerrar sesión' | t }}</button>
+    <button type="button" class="borrar" (click)="deleteOwnAccount()">{{ 'Eliminar mi cuenta' | t }}</button>
   </div>
-</section>
+</main>
 <app-footer></app-footer>

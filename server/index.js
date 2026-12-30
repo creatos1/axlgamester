@@ -1,9 +1,9 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
+try { process.loadEnvFile(); } catch { /* sin archivo .env */ }
 
 const app = express();
-const PORT = process.env.API_PORT || 3000;
+const PORT = process.env.API_PORT || 3333;
 
 app.use(cors());
 app.use(express.json());
@@ -18,7 +18,11 @@ app.get('/api/youtube/search', async (req, res) => {
       return res.status(400).json({ error: 'Missing required parameters' });
     }
 
-    const youtubeUrl = `https://www.googleapis.com/youtube/v3/search?key=${apiKey}&channelId=${channelId}&part=${part}&type=${type}&order=${order}&maxResults=${maxResults}`;
+    const params = new URLSearchParams({ key: apiKey, channelId });
+    for (const [name, value] of Object.entries({ part, type, order, maxResults })) {
+      if (value) params.set(name, value);
+    }
+    const youtubeUrl = `https://www.googleapis.com/youtube/v3/search?${params}`;
 
     console.log('🚀 Calling YouTube API');
 
@@ -46,11 +50,14 @@ app.get('/api/youtube/search', async (req, res) => {
   } catch (error) {
     console.error('❌ Internal error:', error);
     res.status(500).json({ 
-      error: 'Internal server error', 
-      message: error.message 
+      error: 'Internal server error'
     });
   }
 });
+
+app.post('/api/supabase/upload-url', require('../api/supabase/upload-url'));
+
+app.get('/api/admin/me', require('../api/admin/me'));
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'API server is running' });
